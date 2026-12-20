@@ -7,7 +7,12 @@ authors = [
     { name = "Pavan Reddy", email = "pavanreddy.techdev@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "openai>=3.74.1",
+    "pypdf>=7.4.2",
+    "python-dotenv>=1.2.4",
+    "qdrant-client>=1.20.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
