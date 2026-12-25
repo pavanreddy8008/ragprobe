@@ -19,6 +19,7 @@ class GoldenCase(BaseModel):
     reference_answer: str = Field(min_length=1)
     question_type: QuestionType
     reviewed: bool = False
+    source_id: str | None = None    
 
     @model_validator(mode="after")
     def check_pages_match_type(self) -> "GoldenCase":
