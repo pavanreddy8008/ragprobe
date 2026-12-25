@@ -9,3 +9,25 @@
 - Generation behaved correctly: refused instead of hallucinating.
 - Fix candidates for Day 11: heading-aware chunking, sentence-boundary splitting,
   top_k=5, hybrid search.
+
+  ## Day 4a: Draft generator picked index and table-of-contents pages
+- The 600-character page filter let the index (page 5) and table of contents (page 6) through.
+- These produced "which page should I read?" questions, which no real user would ask a chatbot.
+- Rejected in review. Possible fix: skip front-matter and index pages when selecting pages.
+
+## Day 4b: Golden dataset reviewed
+- Built an interactive review tool: shows each draft beside its full page text; keep, edit, or delete.
+- Reviewed all 50 LLM drafts against the source pages; several questions were reworded into everyday language.
+- Rejected 3 drafts (kept in rejected.jsonl as an audit trail):
+  - d002 and d003: page-number questions from the index and table of contents.
+  - d008: answer lacked context (see below).
+- Added 14 cases by hand: q001 (Part B coverage), 5 unanswerable, 4 tricky, 3 multi-page,
+  and a hearing aids coverage question (page 45) to replace the index-based one.
+- Final golden set: 62 human-verified cases.
+
+## Lesson: check the source, not your instinct
+- d008 ("I have Medicaid and qualify for Part B; will Medicare pay for Part B services?" -> "No, only Part A")
+  looked wrong, but page 19 says exactly that.
+- The fix was adding the missing context to the reference answer (state Medicaid often pays the
+  Part B premiums), not deleting it. Re-added as a tricky case, since the correct answer goes
+  against what most people and LLMs would assume.
