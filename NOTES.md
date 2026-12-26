@@ -31,3 +31,17 @@
 - The fix was adding the missing context to the reference answer (state Medicaid often pays the
   Part B premiums), not deleting it. Re-added as a tricky case, since the correct answer goes
   against what most people and LLMs would assume.
+
+  ## Day 5: Retrieval baseline (fixed-size chunks, 1000 chars, 200 overlap, top 5)
+- Evaluated 57 answerable golden questions (5 unanswerable skipped).
+- First run: Hit@1 0.75 | Hit@3 0.93 | Hit@5 0.98 | MRR 0.85 | Recall@5 0.98
+- After fixing one label (below): Hit@1 0.75 | Hit@3 0.95 | Hit@5 1.00 | MRR 0.86 | Recall@5 0.99
+- Weakest type: eligibility (Hit@3 0.93, MRR 0.74). The right page is usually found but often
+  ranked 2nd or 3rd; eligibility rules are spread across many similar-sounding pages.
+- Small groups (tricky n=5, multi_page n=3) score 1.00, but samples this small are not conclusive.
+- The only miss on the first run (q049, "moving outside the plan's service area") was a labelling gap,
+  not a retrieval failure: the golden case listed only the glossary page (122), but search returned
+  page 76, which also answers the question. Added page 76 after checking the source.
+- Lesson: check misses against the source before blaming the retriever. Answer keys can be incomplete.
+- Known limitation: page-level metrics count a hit even when the wrong chunk from the right page is
+  returned (Day 3, q001 / p32-c1). Answer-level metrics (Days 6-7) will catch these.run

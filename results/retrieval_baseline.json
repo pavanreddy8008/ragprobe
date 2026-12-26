@@ -1,0 +1,1198 @@
+{
+  "summary": {
+    "cases": 57,
+    "hit@1": 0.7543859649122807,
+    "hit@3": 0.9473684210526315,
+    "hit@5": 1.0,
+    "mrr": 0.8564327485380118,
+    "recall@5": 0.9912280701754386
+  },
+  "by_type": {
+    "coverage": {
+      "cases": 17,
+      "hit@1": 0.7647058823529411,
+      "hit@3": 0.9411764705882353,
+      "hit@5": 1.0,
+      "mrr": 0.8549019607843137,
+      "recall@5": 1.0
+    },
+    "eligibility": {
+      "cases": 15,
+      "hit@1": 0.5333333333333333,
+      "hit@3": 0.9333333333333333,
+      "hit@5": 1.0,
+      "mrr": 0.7388888888888889,
+      "recall@5": 0.9666666666666667
+    },
+    "fact": {
+      "cases": 17,
+      "hit@1": 0.8235294117647058,
+      "hit@3": 0.9411764705882353,
+      "hit@5": 1.0,
+      "mrr": 0.8941176470588235,
+      "recall@5": 1.0
+    },
+    "multi_page": {
+      "cases": 3,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@5": 1.0
+    },
+    "tricky": {
+      "cases": 5,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@5": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "q001",
+      "question": "What does Part B cover?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        32
+      ],
+      "retrieved_pages": [
+        58,
+        32,
+        28,
+        61,
+        42
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q002",
+      "question": "Until what date can I keep using Medicare telehealth services?",
+      "question_type": "fact",
+      "relevant_pages": [
+        2
+      ],
+      "retrieved_pages": [
+        53,
+        2,
+        53,
+        54,
+        13
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q005",
+      "question": "What is the deadline to change my Medicare health or prescription drug plan for 2027?",
+      "question_type": "fact",
+      "relevant_pages": [
+        13
+      ],
+      "retrieved_pages": [
+        13,
+        84,
+        90,
+        102,
+        84
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q006",
+      "question": "Can I view my eligible preventive services by logging into my Medicare account?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        14
+      ],
+      "retrieved_pages": [
+        14,
+        2,
+        63,
+        109,
+        78
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q007",
+      "question": "If I\u2019m almost 65 and don\u2019t get Social Security or railroad benefits, when should I contact Social Security about signing up for Medicare?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        15
+      ],
+      "retrieved_pages": [
+        15,
+        16,
+        16,
+        16,
+        15
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q008",
+      "question": "If I sign up for Part A after I\u2019m first eligible, how far back can my coverage go?",
+      "question_type": "fact",
+      "relevant_pages": [
+        16
+      ],
+      "retrieved_pages": [
+        16,
+        15,
+        18,
+        17,
+        17
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q010",
+      "question": "If I\u2019m 65 or older and covered by my spouse\u2019s current employer, which insurance pays first when the employer has 20 or more employees?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        21
+      ],
+      "retrieved_pages": [
+        21,
+        21,
+        92,
+        19,
+        81
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q011",
+      "question": "If I have to buy Part A, how much could the monthly premium be in 2026?",
+      "question_type": "fact",
+      "relevant_pages": [
+        22
+      ],
+      "retrieved_pages": [
+        22,
+        23,
+        11,
+        23,
+        69
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q012",
+      "question": "When might I be eligible for the Medicare-covered items, tests, and services described here?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        27
+      ],
+      "retrieved_pages": [
+        54,
+        32,
+        27,
+        52,
+        58
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q013",
+      "question": "Does Medicare pay for nursing home accommodations while a patient receives hospice care?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        29
+      ],
+      "retrieved_pages": [
+        29,
+        29,
+        29,
+        31,
+        58
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q014",
+      "question": "How much does Medicare charge you per day for inpatient hospital care on days 61 through 90 of a benefit period?",
+      "question_type": "fact",
+      "relevant_pages": [
+        30
+      ],
+      "retrieved_pages": [
+        30,
+        30,
+        31,
+        119,
+        29
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q015",
+      "question": "Does Medicare cover the religious part of inpatient care at a religious non-medical health care institution?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        31
+      ],
+      "retrieved_pages": [
+        31,
+        29,
+        49,
+        32,
+        40
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q016",
+      "question": "Who can get Medicare\u2019s abdominal aortic aneurysm screening covered?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        33
+      ],
+      "retrieved_pages": [
+        33,
+        52,
+        39,
+        45,
+        40
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q017",
+      "question": "How often will Medicare cover a bone mass test?",
+      "question_type": "fact",
+      "relevant_pages": [
+        35
+      ],
+      "retrieved_pages": [
+        35,
+        45,
+        33,
+        36,
+        39
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q018",
+      "question": "How often does Medicare cover Pap tests and pelvic exams to screen for cervical and vaginal cancer?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        37
+      ],
+      "retrieved_pages": [
+        37,
+        39,
+        39,
+        46,
+        47
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q019",
+      "question": "Who can get a hepatitis B vaccine covered by Medicare?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        45
+      ],
+      "retrieved_pages": [
+        45,
+        45,
+        45,
+        56,
+        51
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q020",
+      "question": "What is the maximum number of hours per week Medicare allows for part-time or intermittent home health services in some limited situations?",
+      "question_type": "fact",
+      "relevant_pages": [
+        46
+      ],
+      "retrieved_pages": [
+        46,
+        46,
+        49,
+        49,
+        53
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q021",
+      "question": "How often does Medicare cover dialysis treatments for someone with End-Stage Renal Disease?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        47
+      ],
+      "retrieved_pages": [
+        47,
+        16,
+        47,
+        101,
+        55
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q022",
+      "question": "If I get opioid treatment services through an eligible program with Original Medicare, do I have to pay a copayment?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        50
+      ],
+      "retrieved_pages": [
+        50,
+        50,
+        42,
+        50,
+        57
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q023",
+      "question": "How much is the monthly premium for Medicare\u2019s immunosuppressive drug benefit in 2026?",
+      "question_type": "fact",
+      "relevant_pages": [
+        55
+      ],
+      "retrieved_pages": [
+        55,
+        54,
+        88,
+        86,
+        89
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q024",
+      "question": "When can Medicare cover a \u201cWelcome to Medicare\u201d preventive visit?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        56
+      ],
+      "retrieved_pages": [
+        56,
+        57,
+        56,
+        57,
+        57
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q025",
+      "question": "When should I start planning for non-medical long-term care?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        59
+      ],
+      "retrieved_pages": [
+        59,
+        33,
+        38,
+        13,
+        59
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q026",
+      "question": "By what date should I receive my Medicare Advantage plan\u2019s notice about next year\u2019s coverage and costs?",
+      "question_type": "fact",
+      "relevant_pages": [
+        67
+      ],
+      "retrieved_pages": [
+        67,
+        66,
+        66,
+        13,
+        69
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q027",
+      "question": "Will a Medicare PPO cover services from an out-of-network doctor?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        72
+      ],
+      "retrieved_pages": [
+        72,
+        72,
+        72,
+        70,
+        65
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q028",
+      "question": "If I have Part A and first get Part B during the January-to-March enrollment period, how long do I have to join a Medicare Advantage plan?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        74
+      ],
+      "retrieved_pages": [
+        84,
+        74,
+        74,
+        75,
+        84
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q029",
+      "question": "When did Medicare\u2019s ACCESS model start?",
+      "question_type": "fact",
+      "relevant_pages": [
+        78
+      ],
+      "retrieved_pages": [
+        78,
+        78,
+        13,
+        124,
+        2
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q030",
+      "question": "How much of Medicare Part A hospice coinsurance does Medigap Plan K cover?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        80
+      ],
+      "retrieved_pages": [
+        80,
+        80,
+        80,
+        28,
+        28
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q031",
+      "question": "If I change my Medicare drug plan during the yearly fall enrollment window, when does the plan need my request, and when will the new coverage start?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        84
+      ],
+      "retrieved_pages": [
+        84,
+        84,
+        13,
+        84,
+        13
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q032",
+      "question": "What is the maximum drug coverage deductible a plan can charge in 2027?",
+      "question_type": "fact",
+      "relevant_pages": [
+        86
+      ],
+      "retrieved_pages": [
+        87,
+        85,
+        88,
+        80,
+        86
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q033",
+      "question": "Does Medicare Part D cover methadone when it\u2019s prescribed for pain?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        89
+      ],
+      "retrieved_pages": [
+        89,
+        91,
+        91,
+        92,
+        91
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q034",
+      "question": "What happens if your drug plan thinks you may be using opioids unsafely?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        90
+      ],
+      "retrieved_pages": [
+        91,
+        90,
+        91,
+        90,
+        90
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q035",
+      "question": "What\u2019s the most a Part D plan can charge for a one-month supply of each covered insulin?",
+      "question_type": "fact",
+      "relevant_pages": [
+        92
+      ],
+      "retrieved_pages": [
+        92,
+        41,
+        87,
+        86,
+        92
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q036",
+      "question": "Will Medicare cover my prescription drugs if I get them through an Indian health facility?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        94
+      ],
+      "retrieved_pages": [
+        94,
+        94,
+        92,
+        90,
+        61
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q037",
+      "question": "Who qualifies for Extra Help automatically without having to apply?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        97
+      ],
+      "retrieved_pages": [
+        98,
+        97,
+        96,
+        99,
+        98
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q038",
+      "question": "How long can it take to get a response when I ask for my personal health information?",
+      "question_type": "fact",
+      "relevant_pages": [
+        106
+      ],
+      "retrieved_pages": [
+        106,
+        106,
+        106,
+        108,
+        111
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q039",
+      "question": "Does Medicare protect the privacy of my personal medical information?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        107
+      ],
+      "retrieved_pages": [
+        107,
+        107,
+        106,
+        108,
+        107
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q040",
+      "question": "If Medicare wants to use or share my information for a purpose not described in its privacy notice, what must happen first?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        108
+      ],
+      "retrieved_pages": [
+        107,
+        107,
+        108,
+        107,
+        108
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q041",
+      "question": "What number should I call to report a Medicare plan that asks for my personal information over the phone?",
+      "question_type": "fact",
+      "relevant_pages": [
+        110
+      ],
+      "retrieved_pages": [
+        109,
+        110,
+        109,
+        111,
+        108
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q042",
+      "question": "Does Medicare provide publications in accessible formats like braille for free?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        111
+      ],
+      "retrieved_pages": [
+        124,
+        111,
+        111,
+        1,
+        101
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q043",
+      "question": "What should I do if my hospital says I have to leave and I think my Medicare coverage is ending too soon?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        112
+      ],
+      "retrieved_pages": [
+        104,
+        102,
+        105,
+        112,
+        20
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.25,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q044",
+      "question": "What number should federal retirees call to get information about the Federal Employee Health Benefits Program?",
+      "question_type": "fact",
+      "relevant_pages": [
+        113
+      ],
+      "retrieved_pages": [
+        113,
+        93,
+        113,
+        7,
+        116
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q045",
+      "question": "Can SHIP help me understand my Medicare rights and appeals at no cost?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        114
+      ],
+      "retrieved_pages": [
+        114,
+        112,
+        82,
+        104,
+        116
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q046",
+      "question": "If I\u2019m in Oklahoma and my phone has a 405 area code, what number should I call for Medicare assistance?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        116
+      ],
+      "retrieved_pages": [
+        109,
+        116,
+        111,
+        109,
+        125
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q047",
+      "question": "What number should I call to reach Tennessee\u2019s TN SHIP?",
+      "question_type": "fact",
+      "relevant_pages": [
+        117
+      ],
+      "retrieved_pages": [
+        117,
+        117,
+        115,
+        114,
+        116
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q048",
+      "question": "If I\u2019m in the hospital for more than 90 days, how many extra days will Original Medicare pay for?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        120
+      ],
+      "retrieved_pages": [
+        30,
+        30,
+        62,
+        61,
+        120
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 0.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q049",
+      "question": "What can happen if I move outside my Medicare plan\u2019s service area?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        76,
+        122
+      ],
+      "retrieved_pages": [
+        69,
+        76,
+        66,
+        67,
+        67
+      ],
+      "hit_at_1": 0.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "recall_at_5": 0.5
+    },
+    {
+      "id": "q050",
+      "question": "What number should I call to file a discrimination complaint with the Office for Civil Rights?",
+      "question_type": "fact",
+      "relevant_pages": [
+        123
+      ],
+      "retrieved_pages": [
+        123,
+        123,
+        108,
+        113,
+        124
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q051",
+      "question": "Does Medicare charge for information in accessible formats like braille or large print?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        124
+      ],
+      "retrieved_pages": [
+        124,
+        111,
+        111,
+        101,
+        25
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q057",
+      "question": "I recently had cataract surgery with an artificial lens implanted in my eye. Will Original Medicare help pay for my new glasses?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        44
+      ],
+      "retrieved_pages": [
+        44,
+        58,
+        12,
+        44,
+        52
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q058",
+      "question": "I have had Medicare Part B for two years. Does my free yearly Wellness visit include a complete routine physical examination?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        57
+      ],
+      "retrieved_pages": [
+        57,
+        56,
+        57,
+        58,
+        57
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q059",
+      "question": "My doctor asked me to sign an Advance Beneficiary Notice of Non-coverage. Does signing it mean Medicare has officially denied my treatment and I can no longer appeal?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        105
+      ],
+      "retrieved_pages": [
+        105,
+        105,
+        105,
+        104,
+        102
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q060",
+      "question": "If I delay enrolling in Medicare Part B for 33 months after becoming eligible and do not qualify for any penalty exemptions, will my monthly premium increase by 30%?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        23
+      ],
+      "retrieved_pages": [
+        23,
+        23,
+        23,
+        88,
+        15
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q061",
+      "question": "I spent three consecutive nights in a hospital under outpatient observation without being formally admitted. Does this satisfy Original Medicare's three-day inpatient hospital stay requirement for skilled nursing facility coverage?",
+      "question_type": "multi_page",
+      "relevant_pages": [
+        30,
+        31
+      ],
+      "retrieved_pages": [
+        30,
+        32,
+        31,
+        30,
+        31
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q062",
+      "question": "After leaving my job, I enrolled in COBRA health insurance that includes creditable prescription drug coverage. Can I wait until COBRA ends to enroll in both Medicare Part B and Part D without facing late enrollment penalties?",
+      "question_type": "multi_page",
+      "relevant_pages": [
+        18,
+        93
+      ],
+      "retrieved_pages": [
+        93,
+        18,
+        93,
+        87,
+        88
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q063",
+      "question": "If I have Original Medicare and a separate Part D prescription drug plan, will Medicare stop charging me for both medical services and covered prescription drugs once I reach the $2,400 out-of-pocket limit in 2027?",
+      "question_type": "multi_page",
+      "relevant_pages": [
+        11,
+        87
+      ],
+      "retrieved_pages": [
+        87,
+        32,
+        11,
+        85,
+        88
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q064",
+      "question": "Does Medicare pay for hearing aids?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        45
+      ],
+      "retrieved_pages": [
+        45,
+        52,
+        44,
+        40,
+        44
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    },
+    {
+      "id": "q065",
+      "question": "I have Medicaid and I now qualify for Part B. What will Medicare pay for?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        19
+      ],
+      "retrieved_pages": [
+        19,
+        32,
+        11,
+        58,
+        42
+      ],
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "recall_at_5": 1.0
+    }
+  ]
+}
