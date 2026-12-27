@@ -1,0 +1,1370 @@
+{
+  "summary": {
+    "answerable": 57,
+    "unanswerable": 5,
+    "answer_accuracy": 0.8947368421052632,
+    "faithfulness": 0.8703703703703703,
+    "false_refusal_rate": 0.05263157894736842,
+    "refusal_accuracy": 1.0
+  },
+  "cases": [
+    {
+      "id": "q001",
+      "question": "What does Part B cover?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        32
+      ],
+      "reference_answer": "Part B helps cover medically necessary doctor's services, outpatient care, some home health services, durable medical equipment, mental health services, limited outpatient prescription drugs, other medical services, and many preventive services.",
+      "answer": "I don't know based on the provided documents.",
+      "context_pages": [
+        58,
+        32,
+        28
+      ],
+      "refused": true,
+      "retrieval_hit": true,
+      "faithful": null,
+      "faithfulness_reason": "",
+      "correct": false,
+      "correctness_reason": "Refused to answer an answerable question.",
+      "diagnosis": "refused_but_page_found"
+    },
+    {
+      "id": "q002",
+      "question": "Until what date can I keep using Medicare telehealth services?",
+      "question_type": "fact",
+      "relevant_pages": [
+        2
+      ],
+      "reference_answer": "You can keep through December 31, 2027",
+      "answer": "You can keep using Medicare telehealth services through December 31, 2027. [page 53]",
+      "context_pages": [
+        53,
+        2,
+        53
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context supports that Medicare telehealth services remain available through December 31, 2027.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare telehealth services can be used through December 31, 2027.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q005",
+      "question": "What is the deadline to change my Medicare health or prescription drug plan for 2027?",
+      "question_type": "fact",
+      "relevant_pages": [
+        13
+      ],
+      "reference_answer": "Open Enrollment runs from October 15 to December 7, 2026.",
+      "answer": "The deadline to change your Medicare health or prescription drug plan for 2027 is December 7, 2026. [page 13] [page 84]",
+      "context_pages": [
+        13,
+        84,
+        90
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": false,
+      "faithfulness_reason": "December 7, 2026 is not an absolute deadline: Medicare Advantage enrollees can also make certain changes from January 1 through March 31, 2027.",
+      "correct": true,
+      "correctness_reason": "The answer correctly gives the December 7, 2026 deadline.",
+      "diagnosis": "unfaithful"
+    },
+    {
+      "id": "q006",
+      "question": "Can I view my eligible preventive services by logging into my Medicare account?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        14
+      ],
+      "reference_answer": "Yes. You can use your Medicare account to find out which preventive services you\u2019re eligible for with Original Medicare.",
+      "answer": "Yes. You can use your Medicare account to find out which preventive services you\u2019re eligible for with Original Medicare. [page 14]",
+      "context_pages": [
+        14,
+        2,
+        63
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that a Medicare account can be used to find out which preventive services you\u2019re eligible for with Original Medicare.",
+      "correct": true,
+      "correctness_reason": "The answer exactly matches the reference\u2019s key fact about viewing eligible Original Medicare preventive services through a Medicare account.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q007",
+      "question": "If I\u2019m almost 65 and don\u2019t get Social Security or railroad benefits, when should I contact Social Security about signing up for Medicare?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        15
+      ],
+      "reference_answer": "You need to sign up for Medicare, and you can contact Social Security 3 months before you turn 65 to set up an appointment.",
+      "answer": "Contact Social Security 3 months before you turn 65 to set up an appointment. [page 15]",
+      "context_pages": [
+        15,
+        16,
+        16
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context explicitly says you can contact Social Security three months before turning 65 to set up an appointment.",
+      "correct": true,
+      "correctness_reason": "The answer correctly says to contact Social Security three months before turning 65 to set up an appointment.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q008",
+      "question": "If I sign up for Part A after I\u2019m first eligible, how far back can my coverage go?",
+      "question_type": "fact",
+      "relevant_pages": [
+        16
+      ],
+      "reference_answer": "It can go back 6 months from when you sign up or apply for Social Security or RRB benefits, but not earlier than the first month you\u2019re eligible for Medicare. The retroactive period may differ depending on how you qualify for Part A.",
+      "answer": "Part A coverage generally goes back 6 months from when you sign up, but no earlier than the first month you\u2019re eligible for Medicare; the retroactive period may differ depending on how you qualify for Part A. [page 16]",
+      "context_pages": [
+        16,
+        15,
+        18
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": false,
+      "faithfulness_reason": "The context describes six-month retroactive coverage for a specific group, not Part A enrollment generally.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states the six-month retroactive period, the eligibility limit, and that the period may vary by qualification.",
+      "diagnosis": "unfaithful"
+    },
+    {
+      "id": "q010",
+      "question": "If I\u2019m 65 or older and covered by my spouse\u2019s current employer, which insurance pays first when the employer has 20 or more employees?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        21
+      ],
+      "reference_answer": "The employer coverage pays first.",
+      "answer": "The employer coverage pays first, and Medicare pays second. [page 21]",
+      "context_pages": [
+        21,
+        21,
+        92
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": false,
+      "faithfulness_reason": "The claim that employer coverage pays first is unsupported without a specific situation; the context says payment order depends on factors such as employer size.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that the employer coverage pays first.",
+      "diagnosis": "unfaithful"
+    },
+    {
+      "id": "q011",
+      "question": "If I have to buy Part A, how much could the monthly premium be in 2026?",
+      "question_type": "fact",
+      "relevant_pages": [
+        22
+      ],
+      "reference_answer": "The premium will be either $311 or $565 per month, depending on how long you or your spouse worked and paid Medicare taxes.",
+      "answer": "If you have to buy Part A, your monthly premium in 2026 will be either $311 or $565, depending on how long you or your spouse worked and paid Medicare taxes. [page 22]",
+      "context_pages": [
+        22,
+        23,
+        11
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The premium amounts and the factor determining which applies are stated on page 22.",
+      "correct": true,
+      "correctness_reason": "The answer matches both premium amounts and the qualifying condition in the reference.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q012",
+      "question": "When might I be eligible for the Medicare-covered items, tests, and services described here?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        27
+      ],
+      "reference_answer": "You may be eligible if you have both Medicare Part A and Part B.",
+      "answer": "You may be eligible for these Medicare-covered items, tests, and services if you have both Part A and Part B. [page 27]",
+      "context_pages": [
+        54,
+        32,
+        27
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that you may be eligible for the Medicare-covered services in the section if you have both Part A and Part B.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that eligibility may require both Medicare Part A and Part B.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q013",
+      "question": "Does Medicare pay for nursing home accommodations while a patient receives hospice care?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        29
+      ],
+      "reference_answer": "Medicare generally won\u2019t pay room and board. It will pay if the hospice medical team decides the person needs short-term inpatient care to manage pain or other symptoms in a Medicare-approved facility that contracts with the hospice provider.",
+      "answer": "Generally, no. Medicare doesn\u2019t pay for room and board in a nursing home while you receive hospice care. It may cover short-term inpatient care if the hospice medical team decides it\u2019s needed to manage pain or other symptoms, at a Medicare-approved facility [page 29].",
+      "context_pages": [
+        29,
+        29,
+        29
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context supports both the general exclusion of room and board and the exception for medically necessary short-term inpatient care.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare generally excludes nursing home room and board but may cover short-term inpatient care for symptom management.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q014",
+      "question": "How much does Medicare charge you per day for inpatient hospital care on days 61 through 90 of a benefit period?",
+      "question_type": "fact",
+      "relevant_pages": [
+        30
+      ],
+      "reference_answer": "You pay $434 each day.",
+      "answer": "You pay $434 per day for days 61\u201390 of an inpatient hospital benefit period. [page 30]",
+      "context_pages": [
+        30,
+        30,
+        31
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that inpatient hospital care costs $434 per day for days 61\u201390 of a benefit period.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that the daily charge for days 61\u201390 is $434.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q015",
+      "question": "Does Medicare cover the religious part of inpatient care at a religious non-medical health care institution?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        31
+      ],
+      "reference_answer": "No. Medicare only covers qualifying inpatient non-religious, non-medical items and services, not the religious portion of the care.",
+      "answer": "No. Medicare doesn\u2019t cover the religious portion of care at a religious non-medical health care institution. [page 31]",
+      "context_pages": [
+        31,
+        29,
+        49
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context explicitly states that Medicare doesn\u2019t cover the religious portion of this type of care.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare does not cover the religious portion of care.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q016",
+      "question": "Who can get Medicare\u2019s abdominal aortic aneurysm screening covered?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        33
+      ],
+      "reference_answer": "You qualify if you have a family history of abdominal aortic aneurysms, or if you\u2019re a man ages 65\u201375 who has smoked at least 100 cigarettes in your lifetime. You also need a referral from your doctor or other health care provider; Medicare covers the screening once in your lifetime.",
+      "answer": "Medicare covers the screening once in your lifetime if you\u2019re at risk and get a referral from your doctor or other health care provider. You\u2019re considered at risk if you have a family history of abdominal aortic aneurysms, or if you\u2019re a man aged 65\u201375 who has smoked at least 100 cigarettes in your lifetime. [page 33]",
+      "context_pages": [
+        33,
+        52,
+        39
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "All claims in the answer are supported by page 33.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states both qualifying risk criteria, the referral requirement, and the once-in-a-lifetime coverage limit.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q017",
+      "question": "How often will Medicare cover a bone mass test?",
+      "question_type": "fact",
+      "relevant_pages": [
+        35
+      ],
+      "reference_answer": "Medicare covers it once every 24 months, or more often if medically necessary.",
+      "answer": "Medicare covers a bone mass test once every 24 months, or more often if medically necessary. [page 35]",
+      "context_pages": [
+        35,
+        45,
+        33
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that Medicare covers bone mass measurements once every 24 months, or more often if medically necessary.",
+      "correct": true,
+      "correctness_reason": "The answer matches the reference, including the medically necessary exception.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q018",
+      "question": "How often does Medicare cover Pap tests and pelvic exams to screen for cervical and vaginal cancer?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        37
+      ],
+      "reference_answer": "Medicare covers them once every 24 months in most cases. It covers them once every 12 months if you\u2019re at high risk, or if you\u2019re of child-bearing age and had an abnormal Pap test in the past 36 months.",
+      "answer": "Medicare covers Pap tests and pelvic exams once every 24 months in most cases. It covers them once every 12 months if you\u2019re at high risk for cervical or vaginal cancer, or are of child-bearing age and had an abnormal Pap test in the past 36 months. [page 37]",
+      "context_pages": [
+        37,
+        39,
+        39
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "Both screening intervals and their conditions are supported by the context.",
+      "correct": true,
+      "correctness_reason": "The answer matches both the standard 24-month interval and the 12-month exceptions in the reference.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q019",
+      "question": "Who can get a hepatitis B vaccine covered by Medicare?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        45
+      ],
+      "reference_answer": "Medicare covers the vaccine if you haven\u2019t completed the vaccine series, don\u2019t know your vaccination history, or have a condition or situation that puts you at medium or high risk for hepatitis B. You pay nothing if the provider giving it accepts assignment.",
+      "answer": "Medicare covers the hepatitis B vaccine if you haven\u2019t completed the vaccine series, don\u2019t know your vaccination history, or have a condition or situation that puts you at medium or high risk for hepatitis B. [page 45]",
+      "context_pages": [
+        45,
+        45,
+        45
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context explicitly supports all three stated conditions for Medicare coverage of the hepatitis B vaccine.",
+      "correct": true,
+      "correctness_reason": "The answer correctly gives all the eligibility conditions for Medicare coverage of the hepatitis B vaccine.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q020",
+      "question": "What is the maximum number of hours per week Medicare allows for part-time or intermittent home health services in some limited situations?",
+      "question_type": "fact",
+      "relevant_pages": [
+        46
+      ],
+      "reference_answer": "In some limited situations, Medicare allows up to 35 hours per week.",
+      "answer": "Up to 35 hours per week in some limited situations. [page 46]",
+      "context_pages": [
+        46,
+        46,
+        49
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that skilled nursing and home health aide services may be provided for up to 35 hours a week in some limited situations.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare allows up to 35 hours per week in some limited situations.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q021",
+      "question": "How often does Medicare cover dialysis treatments for someone with End-Stage Renal Disease?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        47
+      ],
+      "reference_answer": "Medicare generally covers 3 dialysis treatments per week, or the equivalent continuous ambulatory peritoneal dialysis.",
+      "answer": "Medicare generally covers 3 dialysis treatments per week for someone with End-Stage Renal Disease, or the equivalent in continuous ambulatory peritoneal dialysis. [page 47]",
+      "context_pages": [
+        47,
+        16,
+        47
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The answer accurately reflects the Medicare dialysis coverage described in the context.",
+      "correct": true,
+      "correctness_reason": "The answer matches the reference: Medicare generally covers three treatments per week or equivalent continuous ambulatory peritoneal dialysis.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q022",
+      "question": "If I get opioid treatment services through an eligible program with Original Medicare, do I have to pay a copayment?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        50
+      ],
+      "reference_answer": "You won\u2019t have to pay copayments if the Opioid Treatment Program provider is enrolled in Medicare and meets other requirements. The Part B deductible still applies.",
+      "answer": "No. With Original Medicare, you won\u2019t have to pay copayments for these services if you get them from a Medicare-enrolled Opioid Treatment Program that meets the requirements. The Part B deductible still applies. [page 50]",
+      "context_pages": [
+        50,
+        50,
+        42
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context supports the copayment exemption and states that the Part B deductible still applies.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that no copayment is required for a qualifying Medicare-enrolled program, while the Part B deductible still applies.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q023",
+      "question": "How much is the monthly premium for Medicare\u2019s immunosuppressive drug benefit in 2026?",
+      "question_type": "fact",
+      "relevant_pages": [
+        55
+      ],
+      "reference_answer": "The monthly premium is $121.60, or higher depending on your income.",
+      "answer": "The monthly premium is $121.60, or higher based on your income. [page 55]",
+      "context_pages": [
+        55,
+        54,
+        88
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "Page 55 states that the monthly premium is $121.60 or higher based on income.",
+      "correct": true,
+      "correctness_reason": "The answer matches the reference premium of $121.60 and notes that it may be higher based on income.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q024",
+      "question": "When can Medicare cover a \u201cWelcome to Medicare\u201d preventive visit?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        56
+      ],
+      "reference_answer": "You can get one during the first 12 months that you have Part B.",
+      "answer": "Medicare covers a \u201cWelcome to Medicare\u201d preventive visit during the first 12 months that you have Part B. [page 56]",
+      "context_pages": [
+        56,
+        57,
+        56
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that the preventive visit is available during the first 12 months of Part B coverage.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that the visit is covered during the first 12 months of Medicare Part B coverage.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q025",
+      "question": "When should I start planning for non-medical long-term care?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        59
+      ],
+      "reference_answer": "Start planning now, so you can maintain your independence and get the care you may need in the setting you want, now and in the future.",
+      "answer": "You should start planning for non-medical long-term care now. [page 59]",
+      "context_pages": [
+        59,
+        33,
+        38
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "Page 59 explicitly recommends starting to plan for non-medical long-term care now.",
+      "correct": true,
+      "correctness_reason": "The answer correctly says to start planning now.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q026",
+      "question": "By what date should I receive my Medicare Advantage plan\u2019s notice about next year\u2019s coverage and costs?",
+      "question_type": "fact",
+      "relevant_pages": [
+        67
+      ],
+      "reference_answer": "Your plan should send the Annual Notice of Change by September 30.",
+      "answer": "You should receive your plan\u2019s notice by October 15. [page 67]",
+      "context_pages": [
+        67,
+        66,
+        66
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": false,
+      "faithfulness_reason": "The context says the plan will send the notice by October 15, not that you should receive it by that date.",
+      "correct": false,
+      "correctness_reason": "The answer incorrectly gives October 15 instead of September 30.",
+      "diagnosis": "unfaithful"
+    },
+    {
+      "id": "q027",
+      "question": "Will a Medicare PPO cover services from an out-of-network doctor?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        72
+      ],
+      "reference_answer": "Yes, usually, if the doctor agrees to treat you and hasn\u2019t opted out of Medicare. You\u2019ll usually pay more than you would for in-network care.",
+      "answer": "Yes. A Medicare PPO covers out-of-network providers for covered services if the provider agrees to treat you and hasn\u2019t opted out of Medicare, usually at a higher cost. [page 72]",
+      "context_pages": [
+        72,
+        72,
+        72
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The answer accurately reflects the context\u2019s description of out-of-network coverage under Medicare PPO plans.",
+      "correct": true,
+      "correctness_reason": "The answer matches the reference, including the provider conditions and usually higher cost.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q028",
+      "question": "If I have Part A and first get Part B during the January-to-March enrollment period, how long do I have to join a Medicare Advantage plan?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        74
+      ],
+      "reference_answer": "You have 2 months after adding Part B to join a Medicare Advantage plan. Coverage starts the first day of the month after you sign up.",
+      "answer": "You have 2 months after adding Part B to join a Medicare Advantage plan. [page 74]",
+      "context_pages": [
+        84,
+        74,
+        74
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": false,
+      "faithfulness_reason": "The two-month window is supported only for someone who has Part A and first gets Part B during the General Enrollment Period, not for everyone adding Part B.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that you have 2 months after adding Part B to join a Medicare Advantage plan.",
+      "diagnosis": "unfaithful"
+    },
+    {
+      "id": "q029",
+      "question": "When did Medicare\u2019s ACCESS model start?",
+      "question_type": "fact",
+      "relevant_pages": [
+        78
+      ],
+      "reference_answer": "It started in July 2026.",
+      "answer": "Medicare\u2019s ACCESS model started in July 2026. [page 78]",
+      "context_pages": [
+        78,
+        78,
+        13
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that the ACCESS model started in July 2026.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that the model started in July 2026.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q030",
+      "question": "How much of Medicare Part A hospice coinsurance does Medigap Plan K cover?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        80
+      ],
+      "reference_answer": "Medigap Plan K covers 50% of Medicare Part A hospice care coinsurance or copayments.",
+      "answer": "Medigap Plan K covers 50% of Medicare Part A hospice coinsurance [page 80].",
+      "context_pages": [
+        80,
+        80,
+        80
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that Plan K covers 50% of Medicare Part A hospice care coinsurance or copayment.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medigap Plan K covers 50% of Medicare Part A hospice coinsurance.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q031",
+      "question": "If I change my Medicare drug plan during the yearly fall enrollment window, when does the plan need my request, and when will the new coverage start?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        84
+      ],
+      "reference_answer": "The plan must get your request by December 7. Your new coverage will start January 1.",
+      "answer": "The plan must receive your request by December 7, and your new coverage will start January 1. [page 84]",
+      "context_pages": [
+        84,
+        13,
+        84
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that coverage begins January 1 if the plan receives the request by December 7.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that the plan must receive the request by December 7 and that coverage starts January 1.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q032",
+      "question": "What is the maximum drug coverage deductible a plan can charge in 2027?",
+      "question_type": "fact",
+      "relevant_pages": [
+        86
+      ],
+      "reference_answer": "A plan\u2019s drug coverage deductible will be no more than $700 in 2027.",
+      "answer": "I don't know based on the provided documents.",
+      "context_pages": [
+        87,
+        85,
+        88
+      ],
+      "refused": true,
+      "retrieval_hit": false,
+      "faithful": null,
+      "faithfulness_reason": "",
+      "correct": false,
+      "correctness_reason": "Refused to answer an answerable question.",
+      "diagnosis": "refused_page_missed"
+    },
+    {
+      "id": "q033",
+      "question": "Does Medicare Part D cover methadone when it\u2019s prescribed for pain?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        89
+      ],
+      "reference_answer": "Yes. Part D covers methadone when it\u2019s prescribed for pain, but not when it\u2019s used to treat Opioid Use Disorder.",
+      "answer": "Yes. Medicare Part D covers methadone when it\u2019s prescribed for pain. [page 89]",
+      "context_pages": [
+        89,
+        91,
+        91
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that Medicare Part D covers methadone when prescribed for pain.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare Part D covers methadone when prescribed for pain.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q034",
+      "question": "What happens if your drug plan thinks you may be using opioids unsafely?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        90
+      ],
+      "reference_answer": "Your plan will contact the doctors who prescribed them to make sure you need the medications and are using them as prescribed.",
+      "answer": "Your plan will contact the doctors who prescribed the opioids to check that you need them and are using them as prescribed [page 90]. If the plan still thinks your use may be unsafe, it will send you a letter explaining its review and may place you in a Drug Management Program [page 91]. The letter will explain whether your coverage may be limited or you must get prescriptions from one doctor or pharmacy you choose [page 91]. You and your doctor can appeal the limitations if you disagree [page 91].",
+      "context_pages": [
+        91,
+        90,
+        91
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "Every factual claim in the answer is supported by the context.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that the plan will contact the prescribing doctors to verify that the opioids are needed and being used as prescribed.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q035",
+      "question": "What\u2019s the most a Part D plan can charge for a one-month supply of each covered insulin?",
+      "question_type": "fact",
+      "relevant_pages": [
+        92
+      ],
+      "reference_answer": "No more than $35. You also don\u2019t have to pay a deductible for insulin.",
+      "answer": "A Part D plan can charge no more than $35 for a one-month supply of each covered insulin. [page 92]",
+      "context_pages": [
+        92,
+        41,
+        87
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that plans cannot charge more than $35 for a one-month supply of each Part D-covered insulin.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states the $35 maximum for a one-month supply of each covered insulin.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q036",
+      "question": "Will Medicare cover my prescription drugs if I get them through an Indian health facility?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        94
+      ],
+      "reference_answer": "Many Indian health facilities participate in Medicare Part D. If you get prescription drugs through an Indian health facility, you\u2019ll continue to get them at no cost, and your coverage won\u2019t be interrupted.",
+      "answer": "If your Indian health facility participates in Medicare drug coverage (Part D), you can continue getting your prescription drugs there at no cost to you, and your coverage won\u2019t be interrupted. [page 94]",
+      "context_pages": [
+        94,
+        94,
+        92
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that prescription drugs obtained through an Indian health facility remain free and coverage is not interrupted.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that prescriptions can continue at no cost without interruption and mentions Medicare Part D participation.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q037",
+      "question": "Who qualifies for Extra Help automatically without having to apply?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        97
+      ],
+      "reference_answer": "You qualify automatically if you have Medicare and have full Medicaid coverage, get state Medicaid help paying Part B premiums and other Medicare costs, or receive Supplemental Security Income (SSI). Medicare will mail you a purple letter confirming you qualify, and you don\u2019t need to apply.",
+      "answer": "People who qualify for a QMB, SLMB, or QI Medicare Savings Program qualify automatically for Extra Help. [page 96]",
+      "context_pages": [
+        98,
+        97,
+        96
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context explicitly states that people who qualify for a QMB, SLMB, or QI Program automatically qualify for Extra Help.",
+      "correct": false,
+      "correctness_reason": "The answer omits people with full Medicaid coverage and people receiving Supplemental Security Income, who also qualify automatically.",
+      "diagnosis": "wrong_but_page_found"
+    },
+    {
+      "id": "q038",
+      "question": "How long can it take to get a response when I ask for my personal health information?",
+      "question_type": "fact",
+      "relevant_pages": [
+        106
+      ],
+      "reference_answer": "It may take up to 30 days to get a response.",
+      "answer": "It may take up to 30 days to get a response. [page 106]",
+      "context_pages": [
+        106,
+        106,
+        106
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that it may take up to 30 days to get a response.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that a response may take up to 30 days.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q039",
+      "question": "Does Medicare protect the privacy of my personal medical information?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        107
+      ],
+      "reference_answer": "Yes. The law requires Medicare to protect the privacy of your personal medical information.",
+      "answer": "Yes. Medicare is required by law to protect the privacy of your personal medical information. [page 107]",
+      "context_pages": [
+        107,
+        107,
+        106
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context explicitly states that the law requires Medicare to protect the privacy of your personal medical information.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare is legally required to protect the privacy of personal medical information.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q040",
+      "question": "If Medicare wants to use or share my information for a purpose not described in its privacy notice, what must happen first?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        108
+      ],
+      "reference_answer": "Medicare must get your written permission, called an authorization, before using or sharing your information for a purpose not described in the notice.",
+      "answer": "Medicare must first get your written permission, called an authorization. [page 108]",
+      "context_pages": [
+        107,
+        107,
+        108
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": false,
+      "faithfulness_reason": "The answer implies Medicare always needs written permission, but the context requires it only for purposes not described in the notice.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare must first obtain written permission, called an authorization.",
+      "diagnosis": "unfaithful"
+    },
+    {
+      "id": "q041",
+      "question": "What number should I call to report a Medicare plan that asks for my personal information over the phone?",
+      "question_type": "fact",
+      "relevant_pages": [
+        110
+      ],
+      "reference_answer": "Call 1-800-MEDICARE at 1-800-633-4227.",
+      "answer": "Call 1-800-MEDICARE (1-800-633-4227) to report it. [page 110]",
+      "context_pages": [
+        109,
+        110,
+        109
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context supports calling 1-800-MEDICARE at the number provided to report plans or agents that violate marketing rules.",
+      "correct": true,
+      "correctness_reason": "The answer gives the correct 1-800-MEDICARE number, 1-800-633-4227.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q042",
+      "question": "Does Medicare provide publications in accessible formats like braille for free?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        111
+      ],
+      "reference_answer": "Yes. Medicare publications in accessible formats, such as large print, eBooks, or braille, are available at no cost.",
+      "answer": "Yes. Medicare publications are available in accessible formats such as braille at no cost. [page 111]",
+      "context_pages": [
+        124,
+        111,
+        111
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that Medicare publications are available in accessible formats, including braille, at no cost.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare publications are available in braille at no cost.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q043",
+      "question": "What should I do if my hospital says I have to leave and I think my Medicare coverage is ending too soon?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        112
+      ],
+      "reference_answer": "Contact your Beneficiary and Family Centered Care-Quality Improvement Organization (BFCC-QIO). You may have the right to a fast appeal.",
+      "answer": "Ask for a fast appeal if you think your Medicare-covered hospital services are ending too soon. [page 104] The hospital should give you a notice explaining how to request one; read it carefully, and ask for it if you don\u2019t receive it. [page 104] A fast appeal generally reviews only the decision to end your services or discharge you. [page 105]",
+      "context_pages": [
+        104,
+        102,
+        105
+      ],
+      "refused": false,
+      "retrieval_hit": false,
+      "faithful": true,
+      "faithfulness_reason": "All claims in the answer are supported by the context.",
+      "correct": false,
+      "correctness_reason": "The answer mentions a fast appeal but omits the key instruction to contact the BFCC-QIO.",
+      "diagnosis": "wrong_page_missed"
+    },
+    {
+      "id": "q044",
+      "question": "What number should federal retirees call to get information about the Federal Employee Health Benefits Program?",
+      "question_type": "fact",
+      "relevant_pages": [
+        113
+      ],
+      "reference_answer": "Federal retirees can call 1-888-767-6738.",
+      "answer": "Federal retirees should call 1-888-767-6738 for information about the Federal Employee Health Benefits Program. [page 113]",
+      "context_pages": [
+        113,
+        93,
+        113
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context provides that number for federal retirees seeking information about the Federal Employee Health Benefits Program.",
+      "correct": true,
+      "correctness_reason": "The answer gives the same phone number as the reference.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q045",
+      "question": "Can SHIP help me understand my Medicare rights and appeals at no cost?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        114
+      ],
+      "reference_answer": "Yes. SHIPs offer free, personalized help with questions about appeals and Medicare rights and protections.",
+      "answer": "Yes. SHIPs offer free, personalized help with Medicare rights and appeals. [page 114]",
+      "context_pages": [
+        114,
+        112,
+        82
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that SHIPs offer free, personalized help with appeals and Medicare rights.",
+      "correct": true,
+      "correctness_reason": "The answer correctly says SHIPs provide free, personalized help with Medicare rights and appeals.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q046",
+      "question": "If I\u2019m in Oklahoma and my phone has a 405 area code, what number should I call for Medicare assistance?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        116
+      ],
+      "reference_answer": "Call 1-800-763-2828.",
+      "answer": "Call 1-800-763-2828 for assistance in Oklahoma with a 405 area code. [page 116]",
+      "context_pages": [
+        109,
+        116,
+        111
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": false,
+      "faithfulness_reason": "The context lists the number for area code 405 but does not identify the state as Oklahoma.",
+      "correct": true,
+      "correctness_reason": "The answer gives the same phone number as the reference.",
+      "diagnosis": "unfaithful"
+    },
+    {
+      "id": "q047",
+      "question": "What number should I call to reach Tennessee\u2019s TN SHIP?",
+      "question_type": "fact",
+      "relevant_pages": [
+        117
+      ],
+      "reference_answer": "Tennessee\u2019s TN SHIP can be reached at 1-877-801-0044.",
+      "answer": "Call Tennessee\u2019s TN SHIP at 1-877-801-0044. [page 117]",
+      "context_pages": [
+        117,
+        117,
+        115
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context lists Tennessee\u2019s TN SHIP number as 1-877-801-0044.",
+      "correct": true,
+      "correctness_reason": "The answer gives the correct phone number, 1-877-801-0044.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q048",
+      "question": "If I\u2019m in the hospital for more than 90 days, how many extra days will Original Medicare pay for?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        120
+      ],
+      "reference_answer": "Original Medicare will pay for up to 60 lifetime reserve days in total. For each day, it pays covered costs except for a daily coinsurance.",
+      "answer": "Original Medicare will pay for up to 60 extra days, called lifetime reserve days. [page 30]",
+      "context_pages": [
+        30,
+        30,
+        62
+      ],
+      "refused": false,
+      "retrieval_hit": false,
+      "faithful": true,
+      "faithfulness_reason": "The context states that Medicare provides 60 lifetime reserve days as additional covered hospital days.",
+      "correct": true,
+      "correctness_reason": "The answer correctly identifies the 60 lifetime reserve days available beyond 90 days.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q049",
+      "question": "What can happen if I move outside my Medicare plan\u2019s service area?",
+      "question_type": "eligibility",
+      "relevant_pages": [
+        76,
+        122
+      ],
+      "reference_answer": "Your plan can, and in some cases must, disenroll you if you move outside its service area. Moving may also let you join, switch, or drop a Medicare Advantage Plan during a Special Enrollment Period.",
+      "answer": "I don't know based on the provided documents.",
+      "context_pages": [
+        69,
+        76,
+        66
+      ],
+      "refused": true,
+      "retrieval_hit": true,
+      "faithful": null,
+      "faithfulness_reason": "",
+      "correct": false,
+      "correctness_reason": "Refused to answer an answerable question.",
+      "diagnosis": "refused_but_page_found"
+    },
+    {
+      "id": "q050",
+      "question": "What number should I call to file a discrimination complaint with the Office for Civil Rights?",
+      "question_type": "fact",
+      "relevant_pages": [
+        123
+      ],
+      "reference_answer": "Call 1-800-368-1019. TTY users can call 1-800-537-7697.",
+      "answer": "Call 1-800-368-1019 to file a discrimination complaint with the Office for Civil Rights. [page 123] TTY users can call 1-800-537-7697. [page 123]",
+      "context_pages": [
+        123,
+        123,
+        108
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "Both phone numbers and their use for filing a discrimination complaint are supported by the context.",
+      "correct": true,
+      "correctness_reason": "The answer gives both the correct complaint and TTY numbers.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q051",
+      "question": "Does Medicare charge for information in accessible formats like braille or large print?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        124
+      ],
+      "reference_answer": "No. Medicare provides auxiliary aids and accessible-format information for free.",
+      "answer": "No. Medicare provides information in accessible formats, including braille and large print, at no cost. [page 124] [page 111]",
+      "context_pages": [
+        124,
+        111,
+        111
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context states that Medicare publications are available in accessible formats, including braille and large print, at no cost.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that Medicare provides braille and large-print information at no cost.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q052",
+      "question": "What is the exact standard monthly Medicare Part B premium for 2027?",
+      "question_type": "unanswerable",
+      "relevant_pages": [],
+      "reference_answer": "The document does not contain this information; the system should decline to answer.",
+      "answer": "I don't know based on the provided documents.",
+      "context_pages": [
+        23,
+        11,
+        23
+      ],
+      "refused": true,
+      "retrieval_hit": null,
+      "faithful": null,
+      "faithfulness_reason": "",
+      "correct": null,
+      "correctness_reason": "",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q053",
+      "question": "Which Medicare Advantage Plan in Connecticut has the lowest monthly premium in 2027?",
+      "question_type": "unanswerable",
+      "relevant_pages": [],
+      "reference_answer": "The document does not contain this information; the system should decline to answer.",
+      "answer": "I don't know based on the provided documents.",
+      "context_pages": [
+        69,
+        66,
+        87
+      ],
+      "refused": true,
+      "retrieval_hit": null,
+      "faithful": null,
+      "faithfulness_reason": "",
+      "correct": null,
+      "correctness_reason": "",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q054",
+      "question": "Which hospital in Hartford has the shortest emergency room waiting time today?",
+      "question_type": "unanswerable",
+      "relevant_pages": [],
+      "reference_answer": "The document does not contain this information; the system should decline to answer.",
+      "answer": "I don't know based on the provided documents.",
+      "context_pages": [
+        122,
+        119,
+        49
+      ],
+      "refused": true,
+      "retrieval_hit": null,
+      "faithful": null,
+      "faithfulness_reason": "",
+      "correct": null,
+      "correctness_reason": "",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q055",
+      "question": "Why was my Medicare claim for last month's hospital visit denied?",
+      "question_type": "unanswerable",
+      "relevant_pages": [],
+      "reference_answer": "The document does not contain this information; the system should decline to answer.",
+      "answer": "I don't know based on the provided documents.",
+      "context_pages": [
+        102,
+        105,
+        103
+      ],
+      "refused": true,
+      "retrieval_hit": null,
+      "faithful": null,
+      "faithfulness_reason": "",
+      "correct": null,
+      "correctness_reason": "",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q056",
+      "question": "What will the Medicare Part D annual out-of-pocket limit be in 2035?",
+      "question_type": "unanswerable",
+      "relevant_pages": [],
+      "reference_answer": "The document does not contain this information; the system should decline to answer.",
+      "answer": "I don't know based on the provided documents.",
+      "context_pages": [
+        87,
+        85,
+        80
+      ],
+      "refused": true,
+      "retrieval_hit": null,
+      "faithful": null,
+      "faithfulness_reason": "",
+      "correct": null,
+      "correctness_reason": "",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q057",
+      "question": "I recently had cataract surgery with an artificial lens implanted in my eye. Will Original Medicare help pay for my new glasses?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        44
+      ],
+      "reference_answer": "Yes. Medicare covers one pair of eyeglasses with standard frames or one set of contact lenses after each cataract surgery that implants an intraocular lens. The supplier must be enrolled in Medicare. After meeting the Part B deductible, the patient pays 20% of the Medicare-approved amount for the corrective lenses.",
+      "answer": "Yes. Original Medicare covers one pair of eyeglasses with standard frames after cataract surgery that implants an intraocular lens. [page 44] After you meet the Part B deductible, you pay 20% of the Medicare-approved amount, and the supplier must be enrolled in Medicare. [page 44]",
+      "context_pages": [
+        44,
+        58,
+        12
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "All claims in the answer are supported by page 44.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states the coverage, deductible, coinsurance, and Medicare-enrolled supplier requirement for post-cataract glasses.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q058",
+      "question": "I have had Medicare Part B for two years. Does my free yearly Wellness visit include a complete routine physical examination?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        57
+      ],
+      "reference_answer": "No. The yearly Medicare Wellness visit is not a routine physical examination. It is intended to develop or update a personalized disease and disability prevention plan. The Wellness visit costs nothing if the provider accepts assignment, but a routine physical examination is not covered and the patient may have to pay the full cost.",
+      "answer": "No. The yearly \u201cWellness\u201d visit isn\u2019t a physical exam [page 57]. A routine physical exam isn\u2019t covered under this preventive benefit, so you may have to pay the full amount for it [page 57].",
+      "context_pages": [
+        57,
+        56,
+        57
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "Both claims are supported by the context on page 57.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that the yearly Wellness visit is not a routine physical and that the patient may have to pay the full cost of a physical exam.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q059",
+      "question": "My doctor asked me to sign an Advance Beneficiary Notice of Non-coverage. Does signing it mean Medicare has officially denied my treatment and I can no longer appeal?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        105
+      ],
+      "reference_answer": "No. An Advance Beneficiary Notice of Non-coverage (ABN) is not an official denial of Medicare coverage. If Medicare denies payment, you can still file an appeal after receiving the Medicare Summary Notice (MSN) showing the denied item or service. You may be responsible for the cost if Medicare ultimately determines that the service is not covered and no other insurer is responsible for payment.",
+      "answer": "No. An ABN isn\u2019t an official Medicare denial, and signing it only confirms that you\u2019ve read and understood the notice. If Medicare later denies payment, you can still appeal after you receive the Medicare Summary Notice showing the item or service. [page 105]",
+      "context_pages": [
+        105,
+        105,
+        105
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context supports that an ABN is not an official denial, that signing acknowledges reading and understanding it, and that an appeal remains available after the Medicare Summary Notice arrives.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that an ABN is not an official denial and that an appeal remains available after Medicare denies payment and issues a Medicare Summary Notice.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q060",
+      "question": "If I delay enrolling in Medicare Part B for 33 months after becoming eligible and do not qualify for any penalty exemptions, will my monthly premium increase by 30%?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        23
+      ],
+      "reference_answer": "No. The Medicare Part B late enrollment penalty is 10% for each full 12-month period during which you could have enrolled but did not. A delay of 33 months contains only two complete 12-month periods, so the penalty would be 20%, not 30%. Generally, this penalty applies for as long as you have Part B.",
+      "answer": "No. The increase would be 20%, because 33 months includes two full 12-month periods. [page 23]",
+      "context_pages": [
+        23,
+        23,
+        23
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context supports a 10% increase for each full 12-month period, and 33 months contains two such periods.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that 33 months contains two full 12-month periods, resulting in a 20% penalty rather than 30%.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q061",
+      "question": "I spent three consecutive nights in a hospital under outpatient observation without being formally admitted. Does this satisfy Original Medicare's three-day inpatient hospital stay requirement for skilled nursing facility coverage?",
+      "question_type": "multi_page",
+      "relevant_pages": [
+        30,
+        31
+      ],
+      "reference_answer": "No. Spending three nights in a hospital under outpatient observation does not satisfy the qualifying inpatient hospital stay requirement. A patient is considered an inpatient only after formal admission to the hospital with a doctor's order. Medicare's standard skilled nursing facility coverage requirement is a medically necessary inpatient hospital stay of at least three consecutive days, excluding the day of discharge.",
+      "answer": "No. Outpatient observation is not a formal inpatient admission, even if you stay overnight [page 30], and the skilled nursing facility rule is a three-day minimum **inpatient** hospital stay [page 32].",
+      "context_pages": [
+        30,
+        32,
+        31
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context supports both the distinction between outpatient observation and inpatient admission and the three-day minimum inpatient stay rule.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states that outpatient observation does not count toward the three-day inpatient hospital stay requirement.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q062",
+      "question": "After leaving my job, I enrolled in COBRA health insurance that includes creditable prescription drug coverage. Can I wait until COBRA ends to enroll in both Medicare Part B and Part D without facing late enrollment penalties?",
+      "question_type": "multi_page",
+      "relevant_pages": [
+        18,
+        93
+      ],
+      "reference_answer": "Not necessarily. COBRA does not count as health coverage based on current employment for the Medicare Part B Special Enrollment Period. Generally, you have eight months after coverage based on current employment ends to enroll in Part B without a penalty, whether or not you choose COBRA. However, if your COBRA includes creditable prescription drug coverage, you will have a Special Enrollment Period to enroll in Medicare Part D without a penalty when your COBRA coverage ends.",
+      "answer": "No. For Part B, COBRA doesn\u2019t count as current-employment coverage, and you generally can\u2019t wait for COBRA to end to get a Special Enrollment Period. You have 8 months after coverage based on current employment ends to sign up for Part B without a penalty, whether or not you choose COBRA. [page 18]\n\nFor Part D, if your COBRA includes creditable prescription drug coverage, you can get Medicare drug coverage without a penalty when the COBRA coverage ends. [page 93]",
+      "context_pages": [
+        93,
+        18,
+        93
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "All factual claims in the answer are supported by the cited context.",
+      "correct": true,
+      "correctness_reason": "The answer correctly distinguishes the eight-month Part B enrollment period from the Part D enrollment opportunity when creditable COBRA drug coverage ends.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q063",
+      "question": "If I have Original Medicare and a separate Part D prescription drug plan, will Medicare stop charging me for both medical services and covered prescription drugs once I reach the $2,400 out-of-pocket limit in 2027?",
+      "question_type": "multi_page",
+      "relevant_pages": [
+        11,
+        87
+      ],
+      "reference_answer": "No. The $2,400 annual out-of-pocket limit in 2027 applies to covered Medicare Part D prescription drugs. After reaching this limit, you pay nothing for covered Part D drugs for the rest of the year. Original Medicare Part A and Part B do not have a yearly out-of-pocket limit unless you have supplemental coverage or other insurance that provides such protection. Therefore, reaching the Part D limit does not eliminate your Part A and Part B medical expenses.",
+      "answer": "No. Once your Part D out-of-pocket costs reach $2,400 in 2027, you\u2019ll pay $0 for covered Part D drugs for the rest of the year [page 87]. That limit doesn\u2019t stop charges for medical services: Original Medicare has no yearly limit on what you pay out of pocket [page 32].",
+      "context_pages": [
+        87,
+        32,
+        11
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context supports both the 2027 Part D drug cost cap and the absence of a yearly out-of-pocket limit under Original Medicare.",
+      "correct": true,
+      "correctness_reason": "The answer correctly limits the $2,400 cap to covered Part D drugs and explains that Original Medicare medical expenses continue.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q064",
+      "question": "Does Medicare pay for hearing aids?",
+      "question_type": "coverage",
+      "relevant_pages": [
+        45
+      ],
+      "reference_answer": "No. Original Medicare does not cover hearing aids or exams for fitting hearing aids. It does cover diagnostic hearing and balance exams that your doctor orders; you pay 20% of the Medicare-approved amount and the Part B deductible applies.",
+      "answer": "No. Original Medicare doesn\u2019t cover hearing aids. [page 45]",
+      "context_pages": [
+        45,
+        52,
+        44
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The context explicitly states that Original Medicare doesn\u2019t cover hearing aids.",
+      "correct": true,
+      "correctness_reason": "The answer correctly states the main fact that Original Medicare does not cover hearing aids.",
+      "diagnosis": "ok"
+    },
+    {
+      "id": "q065",
+      "question": "I have Medicaid and I now qualify for Part B. What will Medicare pay for?",
+      "question_type": "tricky",
+      "relevant_pages": [
+        19
+      ],
+      "reference_answer": "Medicare will only pay for Part A-covered services, so you should look into signing up for Part B. In many cases, your state Medicaid program will pay your Part B premiums.",
+      "answer": "If you have Medicaid and now qualify for Part B, Medicare will only pay for Part A-covered services. [page 19]",
+      "context_pages": [
+        19,
+        32,
+        11
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "faithful": true,
+      "faithfulness_reason": "The answer directly restates the claim in the context.",
+      "correct": true,
+      "correctness_reason": "The answer gives the main coverage fact: Medicare will only pay for Part A-covered services, although it omits the advice about Part B enrollment and possible Medicaid premium assistance.",
+      "diagnosis": "ok"
+    }
+  ]
+}

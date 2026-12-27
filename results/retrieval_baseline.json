@@ -1,10 +1,10 @@
 {
   "summary": {
     "cases": 57,
-    "hit@1": 0.7543859649122807,
-    "hit@3": 0.9473684210526315,
+    "hit@1": 0.7719298245614035,
+    "hit@3": 0.9649122807017544,
     "hit@5": 1.0,
-    "mrr": 0.8564327485380118,
+    "mrr": 0.8695906432748539,
     "recall@5": 0.9912280701754386
   },
   "by_type": {
@@ -18,10 +18,10 @@
     },
     "eligibility": {
       "cases": 15,
-      "hit@1": 0.5333333333333333,
-      "hit@3": 0.9333333333333333,
+      "hit@1": 0.6,
+      "hit@3": 1.0,
       "hit@5": 1.0,
-      "mrr": 0.7388888888888889,
+      "mrr": 0.788888888888889,
       "recall@5": 0.9666666666666667
     },
     "fact": {
@@ -492,7 +492,7 @@
     },
     {
       "id": "q026",
-      "question": "By what date should I receive my Medicare Advantage plan\u2019s notice about next year\u2019s coverage and costs?",
+      "question": "By when should my Medicare Advantage plan send me the notice listing changes to my coverage and costs for next year?",
       "question_type": "fact",
       "relevant_pages": [
         67
@@ -502,7 +502,7 @@
         66,
         66,
         13,
-        69
+        67
       ],
       "hit_at_1": 1.0,
       "hit_at_3": 1.0,
@@ -599,8 +599,8 @@
       ],
       "retrieved_pages": [
         84,
-        84,
         13,
+        84,
         84,
         13
       ],
@@ -835,6 +835,7 @@
       "question": "What should I do if my hospital says I have to leave and I think my Medicare coverage is ending too soon?",
       "question_type": "eligibility",
       "relevant_pages": [
+        104,
         112
       ],
       "retrieved_pages": [
@@ -844,10 +845,10 @@
         112,
         20
       ],
-      "hit_at_1": 0.0,
-      "hit_at_3": 0.0,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
       "hit_at_5": 1.0,
-      "reciprocal_rank": 0.25,
+      "reciprocal_rank": 1.0,
       "recall_at_5": 1.0
     },
     {
