@@ -1,0 +1,55 @@
+{
+  "cases": 30,
+  "summary": {
+    "faithful": {
+      "agreement": 0.9666666666666667,
+      "kappa": 0.0,
+      "both_pass": 29,
+      "both_fail": 0,
+      "judge_pass_human_fail": 0,
+      "judge_fail_human_pass": 1
+    },
+    "correct": {
+      "agreement": 0.9,
+      "kappa": 0.0,
+      "both_pass": 27,
+      "both_fail": 0,
+      "judge_pass_human_fail": 0,
+      "judge_fail_human_pass": 3
+    }
+  },
+  "disagreements": [
+    {
+      "id": "q026",
+      "check": "faithful",
+      "judge": "FAIL",
+      "you": "PASS",
+      "judge_reason": "October 15 is the deadline for the Evidence of Coverage notice, which the context does not identify as the notice listing changes.",
+      "your_note": ""
+    },
+    {
+      "id": "q026",
+      "check": "correct",
+      "judge": "FAIL",
+      "you": "PASS",
+      "judge_reason": "The notice should be sent by September 30, not October 15.",
+      "your_note": ""
+    },
+    {
+      "id": "q034",
+      "check": "correct",
+      "judge": "FAIL",
+      "you": "PASS",
+      "judge_reason": "The reference says the plan will contact the prescribing doctors, but the answer only says it may do so.",
+      "your_note": ""
+    },
+    {
+      "id": "q037",
+      "check": "correct",
+      "judge": "FAIL",
+      "you": "PASS",
+      "judge_reason": "The answer omits people with full Medicaid coverage and those who receive Supplemental Security Income (SSI).",
+      "your_note": ""
+    }
+  ]
+}

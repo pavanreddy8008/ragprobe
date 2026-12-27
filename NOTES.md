@@ -45,12 +45,8 @@
 - Each case gets a diagnosis combining retrieval and answer results (e.g. refused_but_page_found),so a failure points to the part of the system that caused it.
 
 ### Judge v1 was wrong, not the bot
-- v1 faithfulness: 0.87 (7 cases "unfaithful"). Reading the judge's reasons showed 6 of 7 were
-  false alarms: the faithfulness judge only saw the context and the answer, not the question.
-  Answers that correctly applied a rule to the situation described in the question
-  (q010, q028, q040, q046) looked like unsupported claims.
-- Fix: the judge now sees the question, treats conditions stated in the question as given, and
-  leaves completeness to the correctness check.
+- v1 faithfulness: 0.87 (7 cases "unfaithful"). Reading the judge's reasons showed 6 of 7 were false alarms: the faithfulness judge only saw the context and the answer, not the question. Answers that correctly applied a rule to the situation described in the question (q010, q028, q040, q046) looked like unsupported claims.
+- Fix: the judge now sees the question, treats conditions stated in the question as given, and leaves completeness to the correctness check.
 - v2 faithfulness: 0.98 (1 case "unfaithful").
 - v1 results kept in results/answers_judge_v1.json for comparison.
 
@@ -75,3 +71,29 @@
 - Never trust a judge's numbers before reading its reasons.
 - A failing case can be a bot error, a judge error, or an answer-key error. Check the source page to tell which.
 - Removing ambiguity from a test question can turn a vague failure into a precise one (q026).
+
+## Day 7: Judge calibration (blind human grading + adjudication)
+- Graded 30 of the 54 judged answers myself, blind to the judge's verdicts. Stratified sample: all 3 judge failures plus 27 random passes (seed 42).
+
+### Blind result: kappa 0.00
+- Faithfulness: agreement 0.97, kappa 0.00. Correctness: agreement 0.90, kappa 0.00.
+- Kappa was exactly 0 because I marked all 30 answers PASS. When one grader never says FAIL, kappa is 0 whatever the other does (the same pattern as the "lazy judge" in test_agreement.py).
+- High agreement with zero kappa showed the comparison could not measure anything yet.
+
+### Adjudication: checking each disagreement against the source
+- q026 (judge right): the question asks for the notice listing changes. Page 67: the Annual Notice of Change is sent by September 30; the bot gave October 15, the date for the Evidence of Coverage.Not correct, and not faithful (it contradicts the retrieved text).
+- q037 (judge right): page 97 lists three groups that qualify automatically for Extra Help (full Medicaid, Medicare Savings Programs, SSI); the bot named only one. Faithful, but not correct.
+- q034 (I was right): "may contact" vs "will contact" the prescribing doctors is the same key fact. The judge was too strict.
+
+### Adjudicated result
+- Faithfulness: agreement 1.00, kappa 1.00 (too lenient 0, too strict 0)
+- Correctness: agreement 0.97, kappa 0.78 (too lenient 0, too strict 1)
+- Conclusion: the judge is trustworthy for faithfulness and reliable for correctness. It never let a real failure through; its one weakness is marking hedged wording ("may" vs "will") as wrong.
+
+### Lessons
+- Report kappa, not just agreement: 97% agreement hid a meaningless comparison (kappa 0).
+- Humans are not automatically the gold standard. The judge caught two real errors I missed while grading quickly; most answers were correct, which made it easy to keep pressing "y".
+- Settle disagreements with evidence from the source (adjudication), and report both the blind and the adjudicated numbers.
+- An answer can be faithful but still incorrect (q037: everything it said was true, but incomplete).
+- Limitation: only 3 failing cases in the sample, so kappa is sensitive to single disagreements.
+- Files: blind grades in data/labels/human_labels_blind.jsonl and results/judge_agreement_blind.json; adjudicated grades in data/labels/human_labels.jsonl and results/judge_agreement.json.

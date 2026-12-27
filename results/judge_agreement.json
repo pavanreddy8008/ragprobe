@@ -1,0 +1,31 @@
+{
+  "cases": 30,
+  "summary": {
+    "faithful": {
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "both_pass": 29,
+      "both_fail": 1,
+      "judge_pass_human_fail": 0,
+      "judge_fail_human_pass": 0
+    },
+    "correct": {
+      "agreement": 0.9666666666666667,
+      "kappa": 0.7826086956521738,
+      "both_pass": 27,
+      "both_fail": 2,
+      "judge_pass_human_fail": 0,
+      "judge_fail_human_pass": 1
+    }
+  },
+  "disagreements": [
+    {
+      "id": "q034",
+      "check": "correct",
+      "judge": "FAIL",
+      "you": "PASS",
+      "judge_reason": "The reference says the plan will contact the prescribing doctors, but the answer only says it may do so.",
+      "your_note": ""
+    }
+  ]
+}
