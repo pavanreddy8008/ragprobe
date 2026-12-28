@@ -1,0 +1,210 @@
+{
+  "threshold": 0.5,
+  "checks": {
+    "faithful": {
+      "ragas_mean": 0.8117283950617284,
+      "vs_ragprobe_judge": {
+        "cases": 54,
+        "agreement": 0.8518518518518519,
+        "kappa": 0.1724137931034479
+      },
+      "ragprobe_judge_vs_human": {
+        "cases": 30,
+        "agreement": 1.0,
+        "kappa": 1.0
+      },
+      "ragas_vs_human": {
+        "cases": 30,
+        "agreement": 0.8333333333333334,
+        "kappa": 0.24242424242424213
+      },
+      "disagreements": [
+        {
+          "id": "q005",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q007",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q010",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q023",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q028",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q031",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q046",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q065",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        }
+      ]
+    },
+    "correct": {
+      "ragas_mean": 0.36907407407407405,
+      "vs_ragprobe_judge": {
+        "cases": 54,
+        "agreement": 0.5370370370370371,
+        "kappa": 0.103585657370518
+      },
+      "ragprobe_judge_vs_human": {
+        "cases": 30,
+        "agreement": 0.9666666666666667,
+        "kappa": 0.7826086956521738
+      },
+      "ragas_vs_human": {
+        "cases": 30,
+        "agreement": 0.5333333333333333,
+        "kappa": 0.11764705882352934
+      },
+      "disagreements": [
+        {
+          "id": "q002",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q005",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q010",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q011",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q012",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q014",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q017",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q018",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q021",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q024",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q025",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q027",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q029",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q035",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q040",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q041",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q043",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q044",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q046",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q050",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q051",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q058",
+          "ragprobe": "PASS",
+          "ragas_score": 0.0
+        },
+        {
+          "id": "q060",
+          "ragprobe": "PASS",
+          "ragas_score": 0.33
+        },
+        {
+          "id": "q064",
+          "ragprobe": "PASS",
+          "ragas_score": 0.33
+        },
+        {
+          "id": "q065",
+          "ragprobe": "PASS",
+          "ragas_score": 0.33
+        }
+      ]
+    }
+  }
+}

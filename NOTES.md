@@ -97,3 +97,39 @@
 - An answer can be faithful but still incorrect (q037: everything it said was true, but incomplete).
 - Limitation: only 3 failing cases in the sample, so kappa is sensitive to single disagreements.
 - Files: blind grades in data/labels/human_labels_blind.jsonl and results/judge_agreement_blind.json; adjudicated grades in data/labels/human_labels.jsonl and results/judge_agreement.json.
+
+## Day 8: Cross-check with Ragas
+- Ragas version 0.4.4 (metrics.collections API). Metrics: Faithfulness, and FactualCorrectness in recall mode (fraction of the reference answer's claims covered by the bot's answer).
+- Same model as the RAGProbe judge (gpt-6.1-terra), so differences come from the method, not the model.
+- Ragas returns 0-1 scores; a score of 0.5 or more counts as PASS for comparison.
+- All 54 judged answers scored with no errors.
+
+### Results against my adjudicated human grades (30 cases)
+| Check        | RAGProbe judge kappa | Ragas kappa | Ragas mean score |
+|--------------|----------------------|-------------|------------------|
+| Faithfulness | 1.00                 | 0.24        | 0.81             |
+| Correctness  | 0.78                 | 0.12        | 0.37             |
+
+### Faithfulness: Ragas has the blind spot I fixed in judge v1
+- Ragas scored q010, q028 and q046 at 0.00: the same cases my Day 6 judge v1 wrongly flagged. Their answers apply rules to conditions stated in the question ("If I'm in Oklahoma..."); Ragas checks each claim against the retrieved text only, so those conditions look unsupported.
+- 8 disagreements with the RAGProbe judge in total.
+
+### Correctness: Ragas FactualCorrectness gave 0.00 to correct answers
+- 25 disagreements with the RAGProbe judge; mean score 0.37 although the bot is about 89% correct.
+- Examples scored 0.00 that match the reference almost word for word:
+  q002 (December 31, 2027), q011 ($311 or $565), q012 (both Part A and Part B).
+- Diagnosis: scored q012 with two models (gpt-6.1-terra, gpt-6-luna) x three modes
+  (recall, precision, f1): 0.0 in all six. Not caused by the model or the mode; the problem is in the FactualCorrectness metric in Ragas 0.4.4 on these inputs.
+- Conclusion: FactualCorrectness is not usable here as configured.
+
+### Known cases
+- q026 (wrong date, real error): Ragas faithfulness 0.00, correctness 0.33 -> caught
+- q037 (incomplete answer, real error): Ragas correctness 0.00 -> caught
+- q034 ("may" vs "will", graded correct by me): Ragas correctness 0.00 -> too strict
+- Ragas also "caught" the real errors, but it fails so many good answers that a low score tells you little on its own.
+
+### Takeaways
+- Validate every evaluator against human grades, including popular third-party ones. Taken at face value, Ragas would have suggested about 63% of answers were wrong instead of about 11%.
+- Claim-based faithfulness (Ragas) misses conditions stated in the question; RAGProbe's judge handles them because it sees the question.
+- Ragas strengths: graded 0-1 scores, claim-level checks, widely adopted. RAGProbe strengths: pass/fail with reasons, refusal handling, failure diagnosis, and calibration against human grades.
+- Limitations: few failing cases in the human-graded sample; the 0.5 threshold is a choice.
