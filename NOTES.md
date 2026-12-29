@@ -133,3 +133,40 @@
 - Claim-based faithfulness (Ragas) misses conditions stated in the question; RAGProbe's judge handles them because it sees the question.
 - Ragas strengths: graded 0-1 scores, claim-level checks, widely adopted. RAGProbe strengths: pass/fail with reasons, refusal handling, failure diagnosis, and calibration against human grades.
 - Limitations: few failing cases in the human-graded sample; the 0.5 threshold is a choice.
+
+## Day 9: Regression testing (quality gate)
+- New `ragprobe` CLI (Typer): `ragprobe retrieval`, `ragprobe answers [--top-k N]`,
+  `ragprobe compare BASELINE CURRENT`.
+- `compare` checks a new run against a saved baseline using rules in regression.toml:
+  - tolerance 0.02 (about one question in 57: normal run-to-run noise)
+  - minimums: hit@3 0.90, answer_accuracy 0.85, faithfulness 0.95, refusal_accuracy 1.0
+  - maximum: false_refusal_rate 0.10
+- Exits with code 1 when quality drops, so CI can block the change (Day 10).
+- Also lists newly failing and newly passing questions, so a drop points to specific cases.
+- New runs save to results/*_latest.json (ignored by Git), so baselines are never overwritten by accident.
+
+### Gate verified three ways
+| Test | Change | Result | Exit code |
+|------|--------|--------|-----------|
+| Retrieval re-run | none | every metric +0.00 -> PASS | 0 |
+| Answers with top_k 3 -> 1 | deliberately degraded | 3 metrics regressed -> FAIL | 1 |
+| Answers re-run | none | +/-0.02 noise -> PASS | 0 |
+
+### Deliberate regression: top_k 3 -> 1
+- answer_accuracy 0.89 -> 0.72 (below minimum 0.85)
+- faithfulness 0.98 -> 0.94 (below minimum 0.95)
+- false_refusal_rate 0.05 -> 0.16 (above maximum 0.10)
+- refusal_accuracy stayed 1.00: even with less information, the bot never answered an unanswerable question.
+- 13 newly failing questions. Most common diagnosis: refused_page_missed (6). With one chunk the right page often was not retrieved, and the bot refused instead of guessing. The diagnosis pointed at retrieval.
+- Expected from Day 5: Hit@1 is only 0.77, so about 1 in 4 questions lose the right page with a single chunk.
+
+### Run-to-run noise (unchanged system re-run)
+- answer_accuracy 0.89 -> 0.91 (q034 flipped to pass); faithfulness 0.98 -> 0.96 (q010 flipped to fail).
+- Both flips are borderline cases already known from calibration: q034 ("may" vs "will", judge too strict) and q010 (conditions stated in the question). The noise comes from the judge wavering on borderline cases.
+- Each flip moved a metric by about 0.02, inside the tolerance, so the gate correctly passed.
+- Caveat: measured noise sits at the edge of the tolerance. If two borderline cases flip at once, the gate could raise a false alarm. If that starts happening, measure over several re-runs or raise the tolerance to 0.04.
+
+### Why
+- LLM systems change without code changes: model retirements, library updates (e.g. Ragas 0.4.4), prompt edits, settings. A baseline plus a gate catches silent quality drops before users do.
+- Refusal accuracy has zero tolerance: answering unanswerable questions is the most dangerous failure for a medical-information bot.
+- Future work: monitoring live traffic, and statistical significance tests for small differences.

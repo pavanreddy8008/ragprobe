@@ -224,3 +224,6 @@ __marimo__/
 # RAGProbe data (downloaded or generated locally)
 data/raw/
 data/qdrant/
+
+# Latest evaluation runs (temporary; baselines are committed)
+results/*_latest.json

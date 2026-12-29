@@ -1,0 +1,16 @@
+# Rules for the regression check (uv run ragprobe compare ...).
+
+# How much a metric may get worse than the baseline before it counts as a regression.
+# 0.02 is about one question out of 57: normal run-to-run noise.
+tolerance = 0.02
+
+# Metrics that must never fall below these values, whatever the baseline says.
+[minimums]
+"hit@3" = 0.90
+answer_accuracy = 0.85
+faithfulness = 0.95
+refusal_accuracy = 1.0
+
+# Metrics that must never rise above these values (lower is better).
+[maximums]
+false_refusal_rate = 0.10
