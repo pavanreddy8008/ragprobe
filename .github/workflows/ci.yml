@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_evaluation:
+        description: "Also run the paid evaluation and regression gate (uses the OpenAI API)"
+        type: boolean
+        default: false
+
+jobs:
+  tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies from the lock file
+        run: uv sync --locked
+
+      - name: Run the unit tests
+        run: uv run pytest
+
+  evaluation:
+    name: Evaluation and regression gate
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && inputs.run_evaluation
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_CHAT_MODEL: gpt-6-luna
+      OPENAI_JUDGE_MODEL: gpt-6.1-terra
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies from the lock file
+        run: uv sync --locked
+
+      - name: Build the vector database from the PDF
+        run: uv run python -m ragprobe.demo.ingest
+
+      - name: Retrieval regression gate
+        run: |
+          uv run ragprobe retrieval
+          uv run ragprobe compare results/retrieval_baseline.json results/retrieval_latest.json
+
+      - name: Answer regression gate
+        run: |
+          uv run ragprobe answers
+          uv run ragprobe compare results/answers_baseline.json results/answers_latest.json
+
+      - name: Save this run's results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-results
+          path: results/*_latest.json

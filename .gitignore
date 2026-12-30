@@ -222,7 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 # RAGProbe data (downloaded or generated locally)
-data/raw/
 data/qdrant/
 
 # Latest evaluation runs (temporary; baselines are committed)
