@@ -170,3 +170,26 @@
 - LLM systems change without code changes: model retirements, library updates (e.g. Ragas 0.4.4), prompt edits, settings. A baseline plus a gate catches silent quality drops before users do.
 - Refusal accuracy has zero tolerance: answering unanswerable questions is the most dangerous failure for a medical-information bot.
 - Future work: monitoring live traffic, and statistical significance tests for small differences.
+
+## Day 10: Continuous integration with GitHub Actions
+- Workflow: .github/workflows/ci.yml, two jobs.
+- Unit tests (57, free, no API calls): run on every push to main and every pull request.
+- Evaluation and regression gate (paid, about $0.30-0.50 and 10 minutes): runs only on demand (Run workflow button with a checkbox). Rebuilds the vector database from the PDF, runs retrieval and answer evaluation, and compares both against the committed baselines. compare's exit code 1 fails the job on a regression. Results are uploaded as a downloadable artifact even when a gate fails.
+- Why the evaluation is on demand: API cost, run time, and run-to-run noise (Day 9) would make it slow, expensive and occasionally flaky on every push. Common practice: fast checks on every change, LLM evaluation on demand or on a schedule.
+- The OpenAI key is stored as a GitHub secret: never in the repo, masked in logs, not available to forks.
+- Committed the Medicare PDF (3.5 MB, public domain): the golden set's page numbers depend on this exact edition, so pinning it keeps the evaluation reproducible. The vector database stays ignored and is rebuilt in CI (415 chunks).
+- Dependencies installed with `uv sync --locked`, so CI uses exactly the versions in uv.lock.
+
+### Results
+- First CI run: unit tests passed on GitHub in 16 seconds.
+- First evaluation run failed after 20 seconds: "Illegal header value" when calling OpenAI. Cause: the API key secret was saved with an extra character (a line break or space) around the key. python-dotenv trims .env values on my laptop, but GitHub stores a secret exactly as pasted.
+Fix: re-saved the secret with only the key. Lesson: a fast failure in a slow job points at setup, not at the system being tested.
+- Second evaluation run (fresh Linux machine, built entirely from the repo): both gates PASS.
+  - Retrieval: every metric identical to the baseline (Hit@1 0.77, Hit@3 0.96, Hit@5 1.00, MRR 0.87,
+    Recall@5 0.99). Retrieval is reproducible across machines and operating systems.
+  - Answers: accuracy 0.89 -> 0.88, faithfulness 0.98 -> 0.96 (one question each, within the 0.02
+    tolerance); false refusal rate 0.05 and refusal accuracy 1.00 unchanged.
+  - Newly failing: q010 and q043, both known borderline cases (q010 also flipped in the Day 9 noise test;
+    q043's answer key was completed on Day 6). Newly passing: none.
+- Added a CI status badge to the README.
+- Warnings seen: "Node.js 20 is deprecated" for checkout, setup-uv and upload-artifact. Harmless notices; GitHub runs them on Node.js 24. Updating the action versions is a small follow-up.
