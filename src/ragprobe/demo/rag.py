@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from ragprobe.demo.ingest import COLLECTION
 from ragprobe.demo.prompting import SYSTEM_PROMPT, build_user_prompt
 from ragprobe.demo.retrieval import RetrievedChunk, Retriever
 
@@ -25,10 +26,12 @@ class RAGResult:
 class RAGPipeline:
     """Answers questions about the Medicare handbook with page citations."""
 
-    def __init__(self, top_k: int = 3, model: str | None = None) -> None:
+    def __init__(
+        self, top_k: int = 3, model: str | None = None, collection: str = COLLECTION
+    ) -> None:
         load_dotenv()
         self.client = OpenAI()
-        self.retriever = Retriever(self.client)
+        self.retriever = Retriever(self.client, collection=collection)
         self.top_k = top_k
         self.model = model or os.getenv("OPENAI_CHAT_MODEL", DEFAULT_CHAT_MODEL)
 

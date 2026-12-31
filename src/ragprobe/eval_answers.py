@@ -155,13 +155,13 @@ def save_results(results: list[AnswerResult], path: str | Path) -> None:
     path.write_text(json.dumps(data, indent=2), encoding="utf-8", newline="\n")
 
 
-def demo_system(top_k: int = 3) -> tuple[AnswerFn, str]:
+def demo_system(top_k: int = 3, collection: str = "medicare") -> tuple[AnswerFn, str]:
     """Connect RAGProbe to the Medicare demo bot. Returns the answer function
     and the bot's exact refusal sentence."""
     from ragprobe.demo.prompting import NO_ANSWER
     from ragprobe.demo.rag import RAGPipeline
 
-    pipeline = RAGPipeline(top_k=top_k)
+    pipeline = RAGPipeline(top_k=top_k, collection=collection)
 
     def answer(question: str) -> SystemAnswer:
         result = pipeline.answer(question)

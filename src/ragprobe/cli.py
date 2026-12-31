@@ -14,13 +14,14 @@ app = typer.Typer(help="Evaluate and regression-test RAG systems.", no_args_is_h
 def retrieval(
     golden: str = "data/golden/golden.jsonl",
     out: str = "results/retrieval_latest.json",
+    collection: str = "medicare",
 ) -> None:
     """Measure how often the retriever finds the right pages."""
     from ragprobe.dataset import load_cases
     from ragprobe.eval_retrieval import demo_retriever, evaluate, print_report, save_results
 
     cases = load_cases(golden)
-    results = evaluate(cases, demo_retriever())
+    results = evaluate(cases, demo_retriever(collection))
     print_report(results, skipped=len(cases) - len(results))
     save_results(results, out)
     typer.echo(f"\nSaved to {out}")
@@ -31,6 +32,7 @@ def answers(
     golden: str = "data/golden/golden.jsonl",
     out: str = "results/answers_latest.json",
     top_k: int = 3,
+    collection: str = "medicare",
 ) -> None:
     """Answer every golden question and grade it with the LLM judge."""
     import os
@@ -50,9 +52,12 @@ def answers(
 
     load_dotenv()
     judge_model = os.getenv("OPENAI_JUDGE_MODEL", DEFAULT_JUDGE_MODEL)
-    answer_fn, refusal_text = demo_system(top_k=top_k)
+    answer_fn, refusal_text = demo_system(top_k=top_k, collection=collection)
     cases = load_cases(golden)
-    typer.echo(f"Answering and grading {len(cases)} questions (top_k={top_k}, judge: {judge_model})...")
+    typer.echo(
+        f"Answering and grading {len(cases)} questions "
+        f"(collection={collection}, top_k={top_k}, judge: {judge_model})..."
+    )
     results = evaluate(cases, answer_fn, Judge(OpenAI(), judge_model), refusal_text)
     print_report(results)
     save_results(results, out)

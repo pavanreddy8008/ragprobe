@@ -108,7 +108,7 @@ def save_results(results: list[CaseResult], path: str | Path) -> None:
     path.write_text(json.dumps(data, indent=2), encoding="utf-8", newline="\n")
 
 
-def demo_retriever() -> PageRetriever:
+def demo_retriever(collection: str = "medicare") -> PageRetriever:
     """Connect RAGProbe to the Medicare demo bot's retriever."""
     from dotenv import load_dotenv
     from openai import OpenAI
@@ -116,7 +116,7 @@ def demo_retriever() -> PageRetriever:
     from ragprobe.demo.retrieval import Retriever
 
     load_dotenv()
-    retriever = Retriever(OpenAI())
+    retriever = Retriever(OpenAI(), collection=collection)
     return lambda question, k: [chunk.page for chunk in retriever.retrieve(question, k=k)]
 
 
