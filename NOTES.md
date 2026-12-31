@@ -193,3 +193,42 @@ Fix: re-saved the secret with only the key. Lesson: a fast failure in a slow job
     q043's answer key was completed on Day 6). Newly passing: none.
 - Added a CI status badge to the README.
 - Warnings seen: "Node.js 20 is deprecated" for checkout, setup-uv and upload-artifact. Harmless notices; GitHub runs them on Node.js 24. Updating the action versions is a small follow-up.
+
+## Day 11: Experiments (chunking and top-k)
+- Goal: fix the Day 3 q001 bug (refused although page 32 was retrieved) and improve the bot, with evidence.
+- Method: one change per experiment, same 62 questions, same judge, same prompt. Each chunking experiment used its own Qdrant collection, so the baseline index was untouched.
+- Decision rule, set before running: adopt only if answer accuracy improves by 0.04 or more (2+ questions), the regression gate passes, and refusal accuracy stays 1.00.
+
+### Results
+| ID | Setting | Chunks | Context per answer | Hit@1 | Hit@3 | Hit@5 | MRR | Accuracy | Faithfulness | False refusals | Gate |
+|----|---------|--------|--------------------|-------|-------|-------|-----|----------|--------------|----------------|------|
+| E0 | fixed 1000/200, k=3 (baseline) | 415 | ~3,000 chars | 0.77 | 0.96 | 1.00 | 0.87 | 0.89 | 0.98 | 0.05 | - |
+| E1 | fixed 1000/200, k=5 | 415 | ~5,000 chars | same index | | | | 0.89 | 0.96 | 0.04 | PASS |
+| E2 | sentence 1000/200, k=3 | 412 | ~3,000 chars | 0.74 | 0.95 | 0.95 | 0.83 | 0.82 | 0.94 | 0.11 | FAIL |
+| E3 | sentence 500/100, k=3 | 799 | ~1,500 chars | 0.82 | 0.95 | 0.96 | 0.89 | 0.84 | 0.96 | 0.05 | FAIL |
+| E4 | sentence 500/100, k=6 | 799 | ~3,000 chars | 0.82 | 0.95 | 0.96 | 0.89 | 0.89 | 0.95 | 0.02 | FAIL |
+
+Refusal accuracy stayed 1.00 in every experiment. E4 uses the same index as E3, so its retrieval metrics are E3's.
+
+### Decision: keep the baseline
+- No experiment met the rule. E1 and E4 matched the baseline's accuracy (+0.00) but did not beat it; E2, E3 and E4 failed the regression gate. "No change helped" is a valid result.
+
+### What each experiment showed
+- Noise first: q010, q026, q034, q036 and q043 flip between runs with no change; flips in those are not signal.
+- E1 (k=5): no net change. q001 went from refusing to a partial wrong answer (more loosely related chunks, not the right one). Costs about 66% more context tokens per question for no gain.
+- E2 (sentence 1000): worse on retrieval and answers; refusals more than doubled. Hypothesis (not yet verified): the splitter cuts after . ! ?, but lists, tables and phone directories have none, so whole lists become one "sentence" and chunks become uneven. New failures q046 and q047 are both on directory pages.
+- E3 (sentence 500, k=3): fixed q001 (the target bug) and q032, and improved precision (Hit@1 0.77 -> 0.82, MRR 0.87 -> 0.89). But accuracy fell to 0.84: 3 new refusals (q006, q031, q062) and incomplete answers (q019, q037, q049). E3 changed two things at once: smaller chunks and half the context.
+- E4 (sentence 500, k=6): separated those two causes by restoring the context to ~3,000 characters.
+  - Accuracy recovered to 0.89, so E3's losses came mainly from too little context, not small chunks.
+  - Precision gains held: q001, q032 and q037 fixed; false refusals fell to 0.02 (1 of 57), the lowest of any run.
+  - But faithfulness fell to 0.95, below the floor, so the gate failed. New unsupported claims: q024 mixed two preventive visits (said the "Welcome to Medicare" visit is covered every 12 months, which is the yearly Wellness visit rule); q062 overstated a multi-part rule. More, smaller chunks from more places gave the model more ways to blend facts.
+  - Trade-off: E4 swaps safe failures (refusals) for risky ones (confident unsupported claims). For a medical-information bot, a refusal is safer than a wrong claim, which is why faithfulness has a floor.
+
+### Lessons
+- Fixing the target bug is not enough: E3 fixed q001 but broke 9 other questions. Only the full golden set and the regression gate caught it.
+- Change one cause at a time: E3 mixed chunk size with context size; E4 separated them and showed context was the main cause of E3's losses.
+- Smaller chunks are more precise but carry less context, and many small chunks can make the model blend facts.
+- The kind of failure matters, not just the count: E4 matched the baseline's accuracy but replaced refusals with unsupported claims, and the faithfulness floor rejected it.
+- A method that sounds better (sentence-aware chunking) can be worse on real documents with lists and tables.
+- Limitation: choosing among settings using the same 62 questions risks overfitting to the test set; only a few pre-planned experiments were run to keep that risk low.
+- Possible next steps (not done): a chunker that also splits on list items and line breaks; a prompt rule telling the model not to combine facts from different sections; hybrid keyword search.
