@@ -243,7 +243,7 @@ Refusal accuracy stayed 1.00 in every experiment. E4 uses the same index as E3, 
 - Chart rules followed: bars start at zero; dots instead of bars where differences are small, with the axis start stated; values labelled; sample sizes shown; same colour = same meaning.
 - The experiments decision sentence is calculated from the data (did any experiment beat E0 by 0.04), so the report stays correct if new experiments are added.
 - All text taken from data is HTML-escaped, so questions or judge reasons can never break the page.
-- Published with GitHub Pages from the docs/ folder: ______ (live link)
+- Published with GitHub Pages from the docs/ folder: https://pavanreddy8008.github.io/ragprobe/
 - Tests: 66 passing.
 
 ## Day 13: README

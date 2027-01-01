@@ -121,10 +121,10 @@ answer and the retrieved text. Answers that repeated conditions from the questio
 unsupported. Faithfulness read 0.87, and 6 of the 7 flagged answers were false alarms. Giving the
 judge the question raised it to 0.98.
 
-**2. High agreement can hide a useless grader.** In my first human grading pass I marked all 30
-answers as passing, which gives Cohen's kappa 0.00: no better than chance, despite high raw
-agreement. Regrading blind, then settling each disagreement against the source, gave kappa 1.00
-and 0.78.
+**2. High agreement can hide a useless grader.** In my blind human grading pass I marked all 30
+answers as passing. Raw agreement with the judge was 97% and 90%, but Cohen's kappa was 0.00: no
+better than chance, because a grader who passes everything tells you nothing. Settling each
+disagreement against the source document gave kappa 1.00 and 0.78.
 
 **3. Off-the-shelf metrics need checking too.** Ragas faithfulness had the same blind spot as my
 first judge, and Ragas FactualCorrectness scored answers that were correct as 0.0 across two
@@ -140,7 +140,7 @@ the gate passes, and refusal accuracy stays at 1.00.
 | E1 | Top 5 chunks | 0.89 | 0.96 | 0.04 | No gain |
 | E2 | Sentence-aware chunks, 1000 characters | 0.82 | 0.94 | 0.11 | Gate failed |
 | E3 | Sentence-aware chunks, 500 characters | 0.84 | 0.96 | 0.05 | Gate failed |
-| E4 | Sentence-aware chunks, 500 characters, top 6 | 0.89 | 0.95 | 0.02 | Gate failed |
+| E4 | Sentence-aware chunks, 500 characters, top 6 | 0.89 | 0.946 (below 0.95 floor) | 0.02 | Gate failed |
 
 Smaller chunks fixed the bug I was chasing but broke 9 other questions, because each answer got
 less context. Restoring the context brought accuracy back, but the bot started blending facts from

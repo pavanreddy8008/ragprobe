@@ -131,9 +131,10 @@ def chart_retrieval_by_type(retrieval: dict, path: Path) -> None:
     ax.bar_label(hit3, fmt="%.2f", padding=2, fontsize=8)
     ax.bar_label(mrr, fmt="%.2f", padding=2, fontsize=8)
     ax.set_xticks(list(x), [f"{n}\n(n={by_type[n]['cases']})" for n in names])
-    ax.set_ylim(0, 1.12)
+    ax.set_ylim(0, 1.25)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.set_ylabel("Score (0 to 1)")
-    ax.legend(frameon=False, loc="lower right")
+    ax.legend(frameon=False, loc="upper left", ncol=2)
     _finish(fig, ax, "Retrieval quality by question type", path)
 
 
@@ -183,8 +184,8 @@ def chart_experiments(rows: list[dict], minimums: dict[str, float], path: Path) 
                              ("faithfulness", SLATE, "faithfulness floor")]:
         if key in minimums:
             ax.axhline(minimums[key], color=color, linestyle="--", linewidth=1)
-            ax.text(len(rows) - 0.45, minimums[key], f" {name} {minimums[key]:.2f}",
-                    va="center", color=color, fontsize=9)
+            ax.text(len(rows) - 0.45, minimums[key] + 0.003, f"{name} {minimums[key]:.2f}",
+                    va="bottom", color=color, fontsize=9)
     ax.set_xticks(x, [r["id"] for r in rows])
     ax.set_xlim(-0.5, len(rows) + 0.7)
     ax.set_ylim(0.75, 1.0)
@@ -225,9 +226,9 @@ def build_html(summary: dict, rows: list[dict], failure_rows: list[dict],
         for f in failure_rows
     )
     experiment_table = "".join(
-        f"<tr><td>{esc(r['id'])}</td><td>{esc(r['label'])}</td><td>{r['accuracy']:.2f}</td>"
-        f"<td>{r['faithfulness']:.2f}</td><td>{r['false_refusal_rate']:.2f}</td>"
-        f"<td>{r['refusal_accuracy']:.2f}</td></tr>"
+        f"<tr><td>{esc(r['id'])}</td><td>{esc(r['label'])}</td><td>{r['accuracy']:.3f}</td>"
+        f"<td>{r['faithfulness']:.3f}</td><td>{r['false_refusal_rate']:.3f}</td>"
+        f"<td>{r['refusal_accuracy']:.3f}</td></tr>"
         for r in rows
     )
 

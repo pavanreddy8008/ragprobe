@@ -1,7 +1,7 @@
 [project]
 name = "ragprobe"
 version = "0.1.0"
-description = "Add your description here"
+description = "Evaluation and regression testing for RAG applications"
 readme = "README.md"
 authors = [
     { name = "Pavan Reddy", email = "pavanreddy.techdev@gmail.com" }

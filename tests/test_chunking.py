@@ -1,7 +1,6 @@
 import pytest
 
 from ragprobe.demo.chunking import chunk_by_sentences, chunk_text, split_sentences
-from ragprobe.demo.chunking import chunk_text
 
 
 def test_short_text_gives_one_chunk():
