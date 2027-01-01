@@ -232,3 +232,16 @@ Refusal accuracy stayed 1.00 in every experiment. E4 uses the same index as E3, 
 - A method that sounds better (sentence-aware chunking) can be worse on real documents with lists and tables.
 - Limitation: choosing among settings using the same 62 questions risks overfitting to the test set; only a few pre-planned experiments were run to keep that risk low.
 - Possible next steps (not done): a chunker that also splits on list items and line breaks; a prompt rule telling the model not to combine facts from different sections; hybrid keyword search.
+
+## Day 12: HTML report and GitHub Pages
+- New command: `ragprobe report` (free, no API calls). Reads the saved results and writes docs/index.html plus 4 charts in docs/charts/.
+- Charts, one message each:
+  1. Retrieval quality by question type (Hit@3 and MRR, with n per type)
+  2. Why the failing answers failed (count per diagnosis)
+  3. Which grader agrees with careful human grading (Cohen's kappa: RAGProbe judge vs Ragas)
+  4. Experiments vs the baseline, with the regression gate's floors drawn as dashed lines
+- Chart rules followed: bars start at zero; dots instead of bars where differences are small, with the axis start stated; values labelled; sample sizes shown; same colour = same meaning.
+- The experiments decision sentence is calculated from the data (did any experiment beat E0 by 0.04), so the report stays correct if new experiments are added.
+- All text taken from data is HTML-escaped, so questions or judge reasons can never break the page.
+- Published with GitHub Pages from the docs/ folder: ______ (live link)
+- Tests: 66 passing.
