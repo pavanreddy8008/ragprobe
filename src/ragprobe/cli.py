@@ -3,6 +3,7 @@
     ragprobe retrieval            evaluate retrieval on the golden set
     ragprobe answers              answer and grade every golden question
     ragprobe compare BASE NEW     flag regressions against a baseline
+    ragprobe report               build the HTML report with charts
 """
 
 import typer
@@ -73,3 +74,12 @@ def compare_runs(baseline: str, current: str, config: str = "regression.toml") -
     print_comparison(result)
     if not result.passed:
         raise typer.Exit(code=1)
+
+
+@app.command()
+def report(out_dir: str = "docs") -> None:
+    """Build the HTML report with charts from saved results (free, no API calls)."""
+    from ragprobe.report import build_report
+
+    index = build_report(out_dir)
+    typer.echo(f"Report written to {index}")

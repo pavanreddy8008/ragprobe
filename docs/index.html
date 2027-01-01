@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGProbe evaluation report</title>
+<style>
+body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; color: #0F172A; background: #F8FAFC; }
+main { max-width: 900px; margin: 0 auto; padding: 48px 24px 64px; }
+h1 { font-size: 34px; margin: 0 0 8px; }
+h2 { font-size: 22px; margin: 48px 0 8px; }
+p { line-height: 1.6; color: #334155; }
+.lead { font-size: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 24px 0; }
+.tile { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; }
+.num { font-size: 36px; font-weight: 700; color: #0D9488; }
+.lbl { font-size: 14px; color: #475569; margin-top: 4px; }
+figure { margin: 16px 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; }
+figure img { width: 100%; height: auto; }
+figcaption { font-size: 14px; color: #475569; margin-top: 8px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: #FFFFFF; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+th { background: #F1F5F9; }
+code { font-size: 13px; }
+footer { margin-top: 48px; font-size: 14px; color: #475569; }
+a { color: #0F766E; }
+</style>
+</head>
+<body>
+<main>
+<h1>RAGProbe evaluation report</h1>
+<p class="lead">A RAG chatbot over the Medicare &amp; You handbook, evaluated on
+62 human-verified test questions (57 answerable,
+5 unanswerable).</p>
+<div class="tiles"><div class="tile"><div class="num">96%</div><div class="lbl">Right page in the top 3 search results</div></div><div class="tile"><div class="num">89%</div><div class="lbl">Answers judged correct</div></div><div class="tile"><div class="num">98%</div><div class="lbl">Answers supported by the source text</div></div><div class="tile"><div class="num">100%</div><div class="lbl">Unanswerable questions correctly refused</div></div></div>
+
+<h2>1. Retrieval</h2>
+<p>Search puts the right page in the top 3 results for 96% of answerable
+questions (MRR 0.87).</p>
+<figure><img src="charts/retrieval_by_type.png" alt="Hit@3 and MRR for each question type; n is the number of questions of that type."><figcaption>Hit@3 and MRR for each question type; n is the number of questions of that type.</figcaption></figure>
+
+<h2>2. Answers</h2>
+<p>6 answerable questions failed. In 5
+of them the right page had been retrieved, so the cause was chunking or answer generation,
+not search. False refusal rate: 0.05.</p>
+<figure><img src="charts/diagnosis.png" alt="Each failing question is labelled with the most likely cause."><figcaption>Each failing question is labelled with the most likely cause.</figcaption></figure>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Question</th><th>Diagnosis</th><th>Judge's reason</th></tr>
+<tr><td>q001</td><td>What does Part B cover?</td><td><code>refused_but_page_found</code></td><td>Refused to answer an answerable question.</td></tr><tr><td>q026</td><td>By when should my Medicare Advantage plan send me the notice listing changes to my coverage and costs for next year?</td><td><code>unfaithful</code></td><td>October 15 is the deadline for the Evidence of Coverage notice, which the context does not identify as the notice listing changes.</td></tr><tr><td>q032</td><td>What is the maximum drug coverage deductible a plan can charge in 2027?</td><td><code>refused_page_missed</code></td><td>Refused to answer an answerable question.</td></tr><tr><td>q034</td><td>What happens if your drug plan thinks you may be using opioids unsafely?</td><td><code>wrong_but_page_found</code></td><td>The reference says the plan will contact the prescribing doctors, but the answer only says it may do so.</td></tr><tr><td>q037</td><td>Who qualifies for Extra Help automatically without having to apply?</td><td><code>wrong_but_page_found</code></td><td>The answer omits people with full Medicaid coverage and those who receive Supplemental Security Income (SSI).</td></tr><tr><td>q049</td><td>What can happen if I move outside my Medicare plan’s service area?</td><td><code>refused_but_page_found</code></td><td>Refused to answer an answerable question.</td></tr>
+</table></div>
+
+<h2>3. Can the judge be trusted?</h2>
+<p>The LLM judge was checked against blind human grading of 30 answers, after settling each
+disagreement against the source document, and compared with Ragas on the same answers.
+Cohen's kappa measures agreement beyond chance: 1.00 is perfect, 0 is no better than luck.</p>
+<figure><img src="charts/agreement.png" alt="Agreement with human grades, measured as Cohen&#x27;s kappa."><figcaption>Agreement with human grades, measured as Cohen&#x27;s kappa.</figcaption></figure>
+
+<h2>4. Experiments</h2>
+<p>Each experiment changed one setting and was judged by a rule written down before running it:
+adopt a change only if answer accuracy improves by 0.04 or more (two or more questions), the
+regression gate passes, and refusal accuracy stays at 1.00. No experiment improved answer accuracy by 0.04 or more, so the baseline was kept.</p>
+<figure><img src="charts/experiments.png" alt="Dots show each experiment&#x27;s scores; dashed lines are the regression gate&#x27;s floors. The axis starts at 0.75 to make small differences visible."><figcaption>Dots show each experiment&#x27;s scores; dashed lines are the regression gate&#x27;s floors. The axis starts at 0.75 to make small differences visible.</figcaption></figure>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Setting</th><th>Accuracy</th><th>Faithfulness</th><th>False refusals</th><th>Refusal accuracy</th></tr>
+<tr><td>E0</td><td>Baseline: fixed 1000 chars, k=3</td><td>0.89</td><td>0.98</td><td>0.05</td><td>1.00</td></tr><tr><td>E1</td><td>Fixed 1000 chars, k=5</td><td>0.89</td><td>0.96</td><td>0.04</td><td>1.00</td></tr><tr><td>E2</td><td>Sentence 1000 chars, k=3</td><td>0.82</td><td>0.94</td><td>0.11</td><td>1.00</td></tr><tr><td>E3</td><td>Sentence 500 chars, k=3</td><td>0.84</td><td>0.96</td><td>0.05</td><td>1.00</td></tr><tr><td>E4</td><td>Sentence 500 chars, k=6</td><td>0.89</td><td>0.95</td><td>0.02</td><td>1.00</td></tr>
+</table></div>
+
+<footer>Generated by <code>ragprobe report</code> from the results in the repository.
+Code, data and full notes: <a href="https://github.com/pavanreddy8008/ragprobe">https://github.com/pavanreddy8008/ragprobe</a></footer>
+</main>
+</body>
+</html>
