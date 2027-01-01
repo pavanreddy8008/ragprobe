@@ -245,3 +245,12 @@ Refusal accuracy stayed 1.00 in every experiment. E4 uses the same index as E3, 
 - All text taken from data is HTML-escaped, so questions or judge reasons can never break the page.
 - Published with GitHub Pages from the docs/ folder: ______ (live link)
 - Tests: 66 passing.
+
+## Day 13: README
+- Rewrote the README in the order readers need it: what it is, proof (results table,
+  chart, live report link), then findings, quickstart, layout, limitations.
+- Key findings section: judge v1 couldn't see the question (0.87 -> 0.98); kappa 0.00 from passing everything; Ragas blind spots; experiments where fixing one bug broke 9 others.
+- Added a Mermaid architecture diagram (GitHub draws it from text).
+- Added .env.example (settings without the secret key) and an MIT LICENSE.
+- Fact-checked every README number against the generated report.
+- Filled in the repo's About box: description, Pages website, topics.
