@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Evaluation and regression testing for RAG applications"
 readme = "README.md"
 authors = [
-    { name = "Pavan Reddy", email = "12345678+pavanreddy8008@users.noreply.github.com" }
+    { name = "Pavan Reddy", email = "230011535+pavanreddy8008@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
